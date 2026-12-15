@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Noretsoret - Empowering students and building leaders at University of Nairobi">
+<title>Noretsoret</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+:root{
+  --primary:#a82828;
+  --primary-dark:#7f1d1d;
+  --primary-light:#fdf2f2;
+  --accent:#eab308;
+  --accent-soft:#fef9c3;
+  --text-main:#1e293b;
+  --text-muted:#64748b;
+  --border-subtle:#e2e8f0;
+  --shadow-lg:0 16px 36px rgba(15,23,42,0.12);
+  --radius-md:12px;
+  --header-height:76px;
+  --transition:0.25s cubic-bezier(0.4,0,0.2,1);
+}
+
+body{
+  background:lightpink;
+  color:black;
+  padding-top:var(--header-height);
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(235, 231, 231, 0.5);
+  z-index:-1;
+}
+
+a{
+  text-decoration:none;
+}
+
+.split-card img{
+  width:250px;
+  height:180px;
+  object-fit:cover;
+  border-radius:10px;
+  display:block;
+  margin-top:20px;
+}
+
+#loader{
+  position:fixed;
+  inset:0;
+  background:#bf3f3f;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.2rem;
+  font-weight:600;
+  z-index:2000;
+  transition:opacity 0.3s ease;
+}
+
+#loader.hidden{
+  opacity:0;
+  pointer-events:none;
+}
+
+section{
+  padding:90px 20px;
+  scroll-margin-top:100px;
+}
+
+.alt-bg{
+  background:rgba(255, 255, 255, 0.35);
+}
+
+.container{
+  max-width:1100px;
+  margin:auto;
+}
+
+h2{
+  text-align:center;
+  margin-bottom:40px;
+  color:rgb(183, 35, 35);
+}
+
+.section-header{
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.section-header h2{
+  margin-bottom:10px;
+}
+
+.section-header p{
+  color:#444;
+  max-width:650px;
+  margin:auto;
+  line-height:1.6;
+}
+
+/* ================= BUTTONS ================= */
+.btn,
+a.btn{
+  display:inline-block;
+  padding:11px 24px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:600;
+  font-size:0.95rem;
+  border:none;
+  cursor:pointer;
+  transition:0.25s ease;
+}
+
+.btn-primary,
+a.btn-primary,
+a.btn-primary:visited{
+  background:#bf3f3f;
+  color:#ffffff;
+}
+
+.btn-primary:hover,
+a.btn-primary:hover{
+  background:#9e2f2f;
+  color:#ffffff;
+  transform:translateY(-2px);
+}
+
+.btn-sm,
+a.btn-sm{
+  padding:8px 18px;
+  font-size:0.85rem;
+}
+
+/* ================= OUTSIDE HEADING + CARD LAYOUT ================= */
+.section-heading{
+  text-align:left;
+  margin-bottom:18px;
+  font-size:clamp(1.6rem, 3vw, 2.4rem);
+  letter-spacing:1px;
+}
+
+.split-row{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:40px;
+}
+
+.split-card{
+  flex:1;
+  width:100%;
+  background:whitesmoke;
+  padding:30px;
+  border-radius:15px;
+  border-left:5px solid #bf3f3f;
+  box-shadow:0 4px 15px rgba(0,0,0,0.08);
+  transition:0.3s;
+  line-height:1.7;
+  font-style:italic;
+}
+
+.split-card:hover{
+  transform:translateY(-5px);
+}
+
+@media(max-width:768px){
+  .section-heading{
+    text-align:center;
+  }
+
+  .split-row{
+    flex-direction:column;
+    gap:20px;
+  }
+
+  .split-card{
+    width:100%;
+    padding:22px;
+  }
+}
+
+/* ================= HEADER & NAVBAR ================= */
+header,
+header *{
+  font-family:'Inter',sans-serif;
+}
+
+.brand-link,
+.brand-link .brand-font,
+.hero-content h1,
+.hero-badge{
+  font-family:'Poppins',sans-serif;
+}
+
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:var(--header-height);
+  background:rgba(107, 8, 79, 0.96);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  box-shadow:0 4px 20px rgba(0,0,0,0.14);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 clamp(20px,4vw,48px);
+  z-index:1000;
+}
+
+.brand-link{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#fff;
+  font-weight:700;
+  font-size:1.15rem;
+  letter-spacing:0.5px;
+  flex-shrink:0;
+}
+
+.brand-link img{
+  height:46px;
+  width:auto;
+  object-fit:contain;
+}
+
+.top-navbar{
+  display:flex;
+  align-items:center;
+  gap:24px;
+}
+
+.nav-item{
+  position:relative;
+}
+
+.top-navbar > a,
+.nav-item > a{
+  color:rgba(255,255,255,0.92);
+  font-weight:500;
+  font-size:0.92rem;
+  padding:8px 2px;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  transition:color var(--transition);
+  white-space:nowrap;
+}
+
+.top-navbar > a:hover,
+.nav-item > a:hover,
+.nav-item > a:focus{
+  color:var(--accent);
+}
+
+.nav-item > a::after{
+  content:"▾";
+  font-size:0.72rem;
+  opacity:0.8;
+}
+
+.dropdown{
+  position:absolute;
+  top:calc(100% + 8px);
+  left:0;
+  min-width:185px;
+  background:#fff;
+  border-radius:var(--radius-md);
+  padding:8px 0;
+  box-shadow:var(--shadow-lg);
+  border:1px solid var(--border-subtle);
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(8px);
+  transition:all var(--transition);
+  z-index:20;
+}
+
+.nav-item:hover .dropdown,
+.nav-item:focus-within .dropdown{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+
+.dropdown a{
+  display:block;
+  padding:10px 18px;
+  color:var(--text-main);
+  font-size:0.9rem;
+  font-weight:500;
+  transition:background var(--transition),color var(--transition);
+}
+
+.dropdown a:hover{
+  background:var(--primary-light);
+  color:var(--primary);
+}
+
+.menu-toggle{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.25);
+  color:#fff;
+  padding:8px 14px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+  font-size:0.85rem;
+  letter-spacing:0.5px;
+  transition:background var(--transition);
+}
+
+.menu-toggle:hover{
+  background:rgba(255,255,255,0.22);
+}
+
+.hamburger-lines{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.hamburger-lines span{
+  width:20px;
+  height:2px;
+  background:#fff;
+  border-radius:2px;
+}
+
+@media(max-width:1024px){
+  .top-navbar{
+    display:none;
+  }
+}
+
+/* ================= SIDE DRAWER MENU ================= */
+.menu-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(15,23,42,0.5);
+  backdrop-filter:blur(2px);
+  opacity:0;
+  visibility:hidden;
+  transition:all var(--transition);
+  z-index:1001;
+}
+
+.menu-backdrop.active{
+  opacity:1;
+  visibility:visible;
+}
+
+nav#sideMenu{
+  position:fixed;
+  top:0;
+  right:-300px;
+  width:290px;
+  max-width:85vw;
+  height:100%;
+  background:#18181b;
+  color:#f8fafc;
+  display:flex;
+  flex-direction:column;
+  padding:20px 0 40px;
+  transition:right 0.3s cubic-bezier(0.4,0,0.2,1);
+  box-shadow:-8px 0 30px rgba(0,0,0,0.35);
+  z-index:1002;
+  overflow-y:auto;
+  font-family:'Inter',sans-serif;
+}
+
+nav#sideMenu.active{
+  right:0;
+}
+
+.menu-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 24px 20px;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+  margin-bottom:10px;
+}
+
+.menu-header span{
+  font-family:'Poppins',sans-serif;
+  font-size:1.15rem;
+  font-weight:700;
+  letter-spacing:0.5px;
+}
+
+.close-menu-btn{
+  background:transparent;
+  border:none;
+  color:#cbd5e1;
+  font-size:1.5rem;
+  line-height:1;
+  cursor:pointer;
+  padding:4px 8px;
+}
+
+.close-menu-btn:hover{
+  color:#fff;
+}
+
+nav#sideMenu a,
+.submenu-toggle{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  background:transparent;
+  border:none;
+  color:#e2e8f0;
+  font-family:'Inter',sans-serif;
+  font-size:0.96rem;
+  font-weight:500;
+  padding:13px 24px;
+  text-align:left;
+  cursor:pointer;
+  transition:background var(--transition),color var(--transition);
+}
+
+nav#sideMenu a:hover,
+.submenu-toggle:hover{
+  background:rgba(255,255,255,0.07);
+  color:#fff;
+}
+
+.submenu-toggle::after{
+  content:"▾";
+  font-size:0.8rem;
+  transition:transform var(--transition);
+}
+
+.submenu-toggle[aria-expanded="true"]::after{
+  transform:rotate(180deg);
+}
+
+nav#sideMenu .submenu{
+  display:none;
+  flex-direction:column;
+  background:rgba(0,0,0,0.25);
+  padding:0;
+}
+
+nav#sideMenu .submenu.open{
+  display:flex;
+}
+
+nav#sideMenu .submenu a{
+  padding-left:40px;
+  font-size:0.9rem;
+  color:#cbd5e1;
+}
+
+/* ================= HERO SECTION ================= */
+.hero{
+  position:relative;
+  min-height:calc(100vh - var(--header-height));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#fff;
+  padding:60px 20px;
+  overflow:hidden;
+}
+
+.hero-bg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:1;
+}
+
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    180deg,
+    rgba(15,23,42,0.65) 0%,
+    rgba(127,29,29,0.62) 100%
+  );
+  z-index:2;
+}
+
+.hero-content{
+  position:relative;
+  z-index:3;
+  max-width:820px;
+  width:100%;
+  font-family:'Inter',sans-serif;
+}
+
+.hero-badge{
+  display:inline-block;
+  background:rgba(255,255,255,0.15);
+  border:1px solid rgba(255,255,255,0.3);
+  backdrop-filter:blur(6px);
+  color:var(--accent-soft);
+  padding:6px 16px;
+  border-radius:999px;
+  font-size:0.85rem;
+  font-weight:600;
+  letter-spacing:0.8px;
+  text-transform:uppercase;
+  margin-bottom:18px;
+}
+
+.hero-content h1{
+  color:#fff;
+  font-size:clamp(2.6rem,6vw,4.5rem);
+  font-weight:800;
+  letter-spacing:1.5px;
+  margin-bottom:16px;
+  text-shadow:0 4px 20px rgba(0,0,0,0.35);
+}
+
+.hero-content p{
+  font-family:'Inter',sans-serif;
+  font-size:clamp(1.05rem,2.2vw,1.35rem);
+  color:rgba(255,255,255,0.92);
+  max-width:620px;
+  margin:0 auto 32px;
+}
+
+@media(max-width:768px){
+  section{
+    padding:70px 20px;
+  }
+
+  .hero{
+    min-height:calc(100svh - var(--header-height));
+    padding:60px 20px;
+  }
+
+  header{
+    padding:0 20px;
+  }
+}
+
+/* ================= EVENTS GRID ================= */
+.events-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+  gap:25px;
+}
+
+.event-card{
+  background:whitesmoke;
+  padding:25px;
+  border-radius:15px;
+  border-top:4px solid #bf3f3f;
+  box-shadow:0 4px 15px rgba(0,0,0,0.08);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:18px;
+  transition:0.3s;
+}
+
+.event-card:hover{
+  transform:translateY(-5px);
+}
+
+.event-card h3{
+  font-size:1.15rem;
+  color:#222;
+}
+
+/* ================= SPIRITUAL YEAR TABS + LEADERSHIP ================= */
+.leadership-layout{
+  display:flex;
+  align-items:flex-start;
+  gap:30px;
+}
+
+.year-tabs{
+  flex:0 0 210px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-bottom:0;
+}
+
+.year-tab{
+  padding:12px 18px;
+  border:2px solid #bf3f3f;
+  background:transparent;
+  color:#bf3f3f;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+  font-size:0.95rem;
+  text-align:left;
+  transition:all 0.25s ease;
+}
+
+.year-tab.active,
+.year-tab:hover{
+  background:#bf3f3f;
+  color:#ffffff;
+}
+
+.leadership-panels{
+  flex:1;
+  min-width:0;
+}
+
+.leadership-year-group{
+  display:none;
+}
+
+.leadership-year-group.active{
+  display:block;
+}
+
+.year-heading{
+  text-align:left;
+  font-size:1.35rem;
+  color:#bf3f3f;
+  margin-bottom:24px;
+  padding-bottom:10px;
+  border-bottom:1px solid rgba(191, 63, 63, 0.2);
+}
+
+.leaders-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+  gap:22px;
+}
+
+.leader-card{
+  background:whitesmoke;
+  padding:22px 18px;
+  border-radius:15px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.08);
+  text-align:center;
+  transition:0.3s;
+}
+
+.leader-card:hover{
+  transform:translateY(-5px);
+}
+
+.leader-card img{
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  object-fit:cover;
+  object-position:top;
+  margin-bottom:14px;
+  border:3px solid #bf3f3f;
+}
+
+.leader-card h3{
+  font-size:1.05rem;
+  margin-bottom:5px;
+  color:#222;
+}
+
+.leader-card p{
+  font-size:0.9rem;
+  color:#555;
+}
+
+.empty-roster{
+  background:whitesmoke;
+  padding:30px;
+  border-radius:15px;
+  text-align:center;
+  color:#555;
+  font-style:italic;
+}
+
+@media(max-width:820px){
+  .leadership-layout{
+    flex-direction:column;
+    gap:20px;
+  }
+
+  .year-tabs{
+    flex:none;
+    width:100%;
+    flex-direction:row;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .year-tab{
+    text-align:center;
+    border-radius:25px;
+    padding:10px 18px;
+  }
+
+  .year-heading{
+    text-align:center;
+  }
+}
+
+/* ================= EVENT GALLERY BOXES & MODAL ================= */
+.event-gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+  gap:24px;
+  margin-top:20px;
+}
+
+.event-gallery-box{
+  background:whitesmoke;
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 4px 15px rgba(0,0,0,0.08);
+  border-top:4px solid #bf3f3f;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:transform 0.3s ease;
+}
+
+.event-gallery-box:hover{
+  transform:translateY(-5px);
+}
+
+.event-cover{
+  width:100%;
+  height:200px;
+  overflow:hidden;
+  background:#e2e8f0;
+}
+
+.event-cover img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform 0.35s ease;
+}
+
+.event-gallery-box:hover .event-cover img{
+  transform:scale(1.04);
+}
+
+.event-gallery-info{
+  padding:18px 20px 22px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  flex:1;
+  justify-content:space-between;
+  align-items:flex-start;
+}
+
+.event-gallery-info h3{
+  font-size:1.1rem;
+  color:#1e293b;
+  margin-bottom:6px;
+}
+
+.event-gallery-info p{
+  font-size:0.88rem;
+  color:#555;
+  line-height:1.5;
+}
+
+.gallery-footer{
+  text-align:center;
+  margin-top:30px;
+}
+
+.gallery-footer p{
+  margin-bottom:14px;
+  color:#333;
+}
+
+.gallery-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(15, 23, 42, 0.82);
+  backdrop-filter:blur(4px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:2500;
+}
+
+.gallery-modal.open{
+  display:flex;
+}
+
+.gallery-modal-card{
+  background:#fff;
+  color:#1e293b;
+  width:100%;
+  max-width:860px;
+  max-height:90vh;
+  overflow-y:auto;
+  border-radius:16px;
+  padding:24px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.35);
+}
+
+.gallery-modal-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding-bottom:14px;
+  border-bottom:1px solid #e2e8f0;
+  margin-bottom:20px;
+}
+
+.gallery-modal-header h3{
+  font-size:1.25rem;
+  color:#9e2f2f;
+}
+
+.gallery-modal-close{
+  background:#f1f5f9;
+  border:none;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  font-size:1.35rem;
+  line-height:1;
+  cursor:pointer;
+  color:#1e293b;
+}
+
+.gallery-modal-close:hover{
+  background:#e2e8f0;
+}
+
+.modal-photos-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+  gap:16px;
+}
+
+.modal-photo-tile{
+  background:#f8fafc;
+  border:1px solid #e2e8f0;
+  border-radius:12px;
+  overflow:hidden;
+}
+
+.modal-photo-tile img{
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  display:block;
+}
+
+.modal-photo-caption{
+  padding:10px 12px;
+  font-size:0.85rem;
+  color:#334155;
+}
+
+/* ================= CONTACT FORM ================= */
+.contact-wrapper{
+  max-width:720px;
+  margin:auto;
+  background:whitesmoke;
+  padding:35px;
+  border-radius:15px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.08);
+}
+
+form{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.form-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+@media(max-width:640px){
+  .form-row{
+    grid-template-columns:1fr;
+  }
+
+  .contact-wrapper{
+    padding:24px;
+  }
+}
+
+.form-group{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.form-group label{
+  font-size:0.9rem;
+  font-weight:600;
+  color:#333;
+}
+
+input,select,textarea{
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-size:0.95rem;
+  background:white;
+}
+
+textarea{
+  min-height:130px;
+  resize:vertical;
+}
+
+.submit-btn{
+  background:#bf3f3f;
+  color:white;
+  border:none;
+  padding:12px 24px;
+  border-radius:30px;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.25s ease;
+}
+
+.submit-btn:hover{
+  background:#9e2f2f;
+}
+
+.form-status{
+  font-size:0.92rem;
+  font-weight:500;
+  border-radius:8px;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  background:#060c16;
+  color:white;
+  padding:50px 20px 25px;
+}
+
+.footer-container{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  max-width:1100px;
+  margin:auto;
+  gap:30px;
+}
+
+.footer-box{
+  flex:1;
+  min-width:250px;
+}
+
+.footer-box h3{
+  margin-bottom:12px;
+  margin-top:18px;
+  color:#ffd700;
+}
+
+.footer-box h3:first-child{
+  margin-top:0;
+}
+
+.footer-box p{
+  color:#ccc;
+  line-height:1.6;
+  margin-bottom:8px;
+}
+
+.footer-list{
+  list-style:none;
+  color:#ccc;
+  line-height:1.8;
+  margin-bottom:15px;
+}
+
+.footer-map{
+  width:100%;
+  height:160px;
+  border:0;
+  border-radius:10px;
+  margin-top:8px;
+}
+
+.footer-bottom{
+  text-align:center;
+  margin-top:35px;
+  padding-top:20px;
+  border-top:1px solid rgba(255,255,255,0.1);
+  font-size:14px;
+  color:#aaa;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="brand-link">
+    <img src="images/hey.png" alt="Noretsoret Logo">
+    <span class="brand-font">NORETSORET</span>
+  </a>
+
+  <nav class="top-navbar" aria-label="Primary Navigation">
+    <a href="index.html">Home</a>
+
+    <div class="nav-item">
+      <a href="#introduction">About Us</a>
+      <div class="dropdown">
+        <a href="member.html">Our History</a>
+        <a href="membership.html">Membership</a>
+        <a href="fellowship.html">Fellowships</a>
+      </div>
+    </div>
+
+    <div class="nav-item">
+      <a href="#leadership">Leadership</a>
+      <div class="dropdown">
+        <a href="#leadership">Executive</a>
+        <a href="#leadership">Advisory</a>
+      </div>
+    </div>
+
+    <div class="nav-item">
+      <a href="#gallery">Media</a>
+      <div class="dropdown">
+        <a href="#gallery">All Media</a>
+        <a href="videos.html">Videos</a>
+        <a href="podcast.html">Podcast</a>
+      </div>
+    </div>
+
+    <div class="nav-item">
+      <a href="#constitution">Resources</a>
+      <div class="dropdown">
+        <a href="inspiring.html">Inspiring Books</a>
+        <a href="search.html">Lyrics</a>
+        <a href="open.html">Gallery</a>
+      </div>
+    </div>
+
+    <a href="giving.html">Giving</a>
+    <a href="#constitution">Constitution</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <button
+    type="button"
+    class="menu-toggle"
+    id="menuToggle"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+    aria-controls="sideMenu"
+  >
+    <span>MENU</span>
+    <span class="hamburger-lines" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+  </button>
+</header>
+
+<div class="menu-backdrop" id="menuBackdrop"></div>
+
+<nav id="sideMenu" aria-label="Mobile Navigation">
+  <div class="menu-header">
+    <span>NAVIGATION</span>
+    <button type="button" class="close-menu-btn" id="closeMenuBtn" aria-label="Close menu">&times;</button>
+  </div>
+
+  <a href="index.html">Home</a>
+
+  <button type="button" class="submenu-toggle" aria-expanded="false">About Us</button>
+  <div class="submenu">
+    <a href="#introduction">Overview</a>
+    <a href="member.html">Our History</a>
+    <a href="membership.html">Membership</a>
+    <a href="fellowship.html">Fellowships</a>
+  </div>
+
+  <button type="button" class="submenu-toggle" aria-expanded="false">Leadership</button>
+  <div class="submenu">
+    <a href="#leadership">Executive</a>
+    <a href="#leadership">Advisory</a>
+  </div>
+
+  <button type="button" class="submenu-toggle" aria-expanded="false">Media</button>
+  <div class="submenu">
+    <a href="#gallery">All Media</a>
+    <a href="videos.html">Videos</a>
+    <a href="podcast.html">Podcast</a>
+  </div>
+
+  <button type="button" class="submenu-toggle" aria-expanded="false">Resources</button>
+  <div class="submenu">
+    <a href="inspiring.html">Inspiring Books</a>
+    <a href="search.html">Lyrics</a>
+    <a href="open.html">Full Gallery</a>
+  </div>
+
+  <button type="button" class="submenu-toggle" aria-expanded="false">Giving</button>
+  <div class="submenu">
+    <a href="giving.html">Give through..</a>
+  </div>
+
+  <a href="#mission">Mission</a>
+  <a href="#vision">Vision</a>
+  <a href="#constitution">Constitution</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section class="hero">
+  <img
+    class="hero-bg"
+    src="images/r8.jpeg"
+    alt="Noretsoret students in fellowship"
+    data-aos="zoom-out"
+    data-aos-duration="1200"
+  >
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <span class="hero-badge" data-aos="fade-down" data-aos-duration="800">
+      University of Nairobi
+    </span>
+
+    <h1 data-aos="fade-up" data-aos-delay="150" data-aos-duration="800">
+      NORETSORET
+    </h1>
+
+    <p data-aos="fade-up" data-aos-delay="300" data-aos-duration="800">
+      "Salvation for All — (Matthew 28:19) Carrying the Gospel across the country.
+      Step out in faith, serve side by side with student believers, and bring hope, prayer, and the message of Christ to homes, schools, and communities across the Country."
+    </p>
+  </div>
+</section>
+
+<section id="introduction">
+  <div class="container">
+    <h2 class="section-heading" data-aos="fade-up">INTRODUCTION</h2>
+    <div class="split-row">
+      <div class="split-card" data-aos="fade-up">
+        <p>
+          Noretsoret is a body of Christian students bound together by faith in God the Father,
+          the Son, and the Holy Spirit. Exclusively non-denominational, non-political,
+          non-profit, and non-partisan, we adopt, enact, and submit ourselves to the
+          constitution and seek to live by the Holy Word of God.
+        </p>
+        <img src="images/all5.jpeg" alt="Noretsoret Fellowship">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mission">
+  <div class="container">
+    <h2 class="section-heading" data-aos="fade-up">MISSION</h2>
+    <div class="split-row">
+      <div class="split-card" data-aos="fade-up">
+        <p>
+          To disciple members, and to reach the world with the Word of God.
+        </p>
+        <img src="images/all11.jpeg" alt="Noretsoret Mission">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vision">
+  <div class="container">
+    <h2 class="section-heading" data-aos="fade-up">VISION</h2>
+    <div class="split-row">
+      <div class="split-card" data-aos="fade-up">
+        <p>
+          To be ambassadors and witnesses of Christ Jesus, sharing the light of salvation in and out of campus.
+        </p>
+        <img src="images/all3.jpeg" alt="Noretsoret Vision">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="constitution">
+  <div class="container">
+    <h2 class="section-heading" data-aos="fade-up">CONSTITUTION</h2>
+    <div class="split-row">
+      <div class="split-card" data-aos="fade-up">
+        <p>
+          Access or download the official Noretsoret constitution document.
+        </p>
+        <br>
+        <a href="images/NORET SORET UON CONSTITUTION .pdf" target="_blank" rel="noopener noreferrer" class="submit-btn" style="display:inline-block; text-decoration:none;">
+          Open Constitution
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Recent Events -->
+<section id="past-events" class="alt-bg">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <h2>Recent Events &amp; Missions</h2>
+      <p>Highlights from our campus fellowships, retreats, and community outreach missions.</p>
+    </div>
+
+    <div class="events-grid">
+      <article class="event-card" data-aos="fade-up" data-aos-delay="0">
+        <div>
+          <h3>Joska Mini-Mission</h3>
+        </div>
+        <a href="joska.html" class="btn btn-primary btn-sm">View Details</a>
+      </article>
+
+      <article class="event-card" data-aos="fade-up" data-aos-delay="60">
+        <div>
+          <h3>Baringo Mega Mission</h3>
+        </div>
+        <a href="baringo.html" class="btn btn-primary btn-sm">View Details</a>
+      </article>
+
+      <article class="event-card" data-aos="fade-up" data-aos-delay="180">
+        <div>
+          <h3>First Year Retreat</h3>
+        </div>
+        <a href="images/28.jpeg" class="btn btn-primary btn-sm">View Details</a>
+      </article>
+
+      <article class="event-card" data-aos="fade-up" data-aos-delay="240">
+        <div>
+          <h3>Joint Fellowship</h3>
+        </div>
+        <a href="fellowship.html" class="btn btn-primary btn-sm">View Details</a>
+      </article>
+
+      <article class="event-card" data-aos="fade-up" data-aos-delay="360">
+        <div>
+          <h3>Bonding Night</h3>
+        </div>
+        <a href="bond.html" class="btn btn-primary btn-sm">View Details</a>
+      </article>
+
+      <article class="event-card" data-aos="fade-up" data-aos-delay="420">
+        <div>
+          <h3>Thika Makongeni Mini-Mission</h3>
+        </div>
+        <a href="images/28.jpeg" class="btn btn-primary btn-sm">View Details</a>
+      </article>
+
+      <article class="event-card" data-aos="fade-up" data-aos-delay="480">
+        <div>
+          <h3>Bomet Mega-Mission</h3>
+        </div>
+        <a href="https://forms.gle/GrdrYqpovAhQcUuGA" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Coming Soon</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Leadership -->
+<section id="leadership">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <h2>Executive Leadership</h2>
+      <p>Select a spiritual year to view the student leaders serving the union.</p>
+    </div>
+
+    <div class="leadership-layout" data-aos="fade-up" data-aos-delay="100">
+      <div class="year-tabs" role="tablist" aria-label="Spiritual Years">
+        <button type="button" class="year-tab active" role="tab" aria-selected="true" data-year="2025-2026">2025 / 2026</button>
+        <button type="button" class="year-tab" role="tab" aria-selected="false" data-year="2026-2027">2026 / 2027</button>
+        <button type="button" class="year-tab" role="tab" aria-selected="false" data-year="2027-2028">2027 / 2028</button>
+        <button type="button" class="year-tab" role="tab" aria-selected="false" data-year="2028-2029">2028 / 2029</button>
+        <button type="button" class="year-tab" role="tab" aria-selected="false" data-year="2029-2030">2029 / 2030</button>
+      </div>
+
+      <div class="leadership-panels">
+        <div class="leadership-year-group active" role="tabpanel" data-year="2025-2026">
+          <h3 class="year-heading">Spiritual Year 2025 / 2026</h3>
+          <div class="leaders-grid">
+            <div class="leader-card">
+              <img src="images/KWANDA.jpeg" alt="Shadrach Sang" loading="lazy">
+              <h3>Shadrach Sang</h3>
+              <p>Chairperson</p>
+            </div>
+            <div class="leader-card">
+              <img src="images/sharoo.jpeg" alt="Sharon Chepkoech" loading="lazy">
+              <h3>Sharon Chepkoech</h3>
+              <p>Vice Chairperson</p>
+            </div>
+            <div class="leader-card">
+              <img src="images/NOLAH.jpeg" alt="Nolah Chepsat" loading="lazy">
+              <h3>Nolah Chepsat</h3>
+              <p>Secretary</p>
+            </div>
+            <div class="leader-card">
+              <img src="images/WhatsApp Image 2026-02-28 at 10.31.21 AM.jpeg" alt="Milton" loading="lazy">
+              <h3>Milton</h3>
+              <p>Assistant Secretary</p>
+            </div>
+            <div class="leader-card">
+              <img src="images/CASH.jpeg" alt="Joshua Kashu" loading="lazy">
+              <h3>Joshua Kashu</h3>
+              <p>Treasurer</p>
+            </div>
+            <div class="leader-card">
+              <img src="images/nicholus.jpeg" alt="Nicholus Kintae" loading="lazy">
+              <h3>Nicholus Kintae</h3>
+              <p>Organising Secretary</p>
+            </div>
+            <div class="leader-card">
+              <img src="images/kasula.jpeg" alt="Gladys Kasula" loading="lazy">
+              <h3>Gladys Kasula</h3>
+              <p>Prayer Coordinator</p>
+            </div>
+            <div class="leader-card">
+              <img src="images/sh.jpeg" alt="Sharon Chepkurui" loading="lazy">
+              <h3>Sharon Chepkurui</h3>
+              <p>Mission Coordinator</p>
+            </div>
+            <div class="leader-card">
+              <img src="images/dapash.jpeg" alt="Arnold Dapash Kiserian" loading="lazy">
+              <h3>Arnold Dapash Kiserian</h3>
+              <p>Assistant Mission Coordinator</p>
+            </div>
+            <div class="leader-card">
+              <img src="images/benedictl.jpeg" alt="Benedict Too" loading="lazy">
+              <h3>Benedict Too</h3>
+              <p>In Charge Publicity</p>
+            </div>
+            <div class="leader-card">
+              <img src="images/dan.jpeg" alt="Dan Kirwa" loading="lazy">
+              <h3>Dan Kirwa</h3>
+              <p>Campus Representative</p>
+            </div>
+            <div class="leader-card">
+              <img src="images/naomi.jpeg" alt="Naomi Chesang" loading="lazy">
+              <h3>Naomi Chesang</h3>
+              <p>Assistant Campus Representative</p>
+            </div>
+            <div class="leader-card">
+              <img src="images/baraka.jpeg" alt="Baraka Mesenga" loading="lazy">
+              <h3>Baraka Mesenga</h3>
+              <p>ASAP Coordinator</p>
+            </div>
+            <div class="leader-card">
+              <img src="images/miricho.jpeg" alt="Paul Miricho" loading="lazy">
+              <h3>Paul Miricho</h3>
+              <p>Praise &amp; Worship Coordinator</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="leadership-year-group" role="tabpanel" data-year="2026-2027">
+          <h3 class="year-heading">Spiritual Year 2026 / 2027</h3>
+          <div class="empty-roster">Leadership roster for 2026 / 2027 will be updated soon.</div>
+        </div>
+
+        <div class="leadership-year-group" role="tabpanel" data-year="2027-2028">
+          <h3 class="year-heading">Spiritual Year 2027 / 2028</h3>
+          <div class="empty-roster">Leadership roster for 2027 / 2028 coming soon.</div>
+        </div>
+
+        <div class="leadership-year-group" role="tabpanel" data-year="2028-2029">
+          <h3 class="year-heading">Spiritual Year 2028 / 2029</h3>
+          <div class="empty-roster">Leadership roster for 2028 / 2029 coming soon.</div>
+        </div>
+
+        <div class="leadership-year-group" role="tabpanel" data-year="2029-2030">
+          <h3 class="year-heading">Spiritual Year 2029 / 2030</h3>
+          <div class="empty-roster">Leadership roster for 2029 / 2030 coming soon.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery" class="alt-bg" data-aos="fade-up">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up" data-aos-delay="50">
+      <h2>Photo Gallery</h2>
+      <p>One cover photo per event on the front—click <strong>View</strong> to open the album or page.</p>
+    </div>
+
+    <div class="event-gallery-grid" data-aos="fade-up" data-aos-delay="100">
+      <article class="event-gallery-box" data-event-key="joska" data-aos="fade-up" data-aos-delay="120">
+        <div class="event-cover">
+          <img src="images/j2.jpeg" alt="Joska Mini-Mission cover photo" loading="lazy">
+        </div>
+        <div class="event-gallery-info">
+          <div>
+            <h3>JOSKA MINI-MISSION</h3>
+            <p>Evangelism, visitation, and fellowship moments from Joska.</p>
+          </div>
+          <a href="josh.html" class="btn btn-primary btn-sm">View</a>
+        </div>
+      </article>
+
+      <article class="event-gallery-box" data-event-key="baringo" data-aos="fade-up" data-aos-delay="240">
+        <div class="event-cover">
+          <img src="images/m13.jpeg" alt="Baringo Mega Mission cover photo" loading="lazy">
+        </div>
+        <div class="event-gallery-info">
+          <div>
+            <h3>BARINGO MEGA-MISSION</h3>
+            <p>31st January – 8th February, 2026</p>
+          </div>
+          <a href="baringogall.html" class="btn btn-primary btn-sm">View</a>
+        </div>
+      </article>
+
+      <article class="event-gallery-box" data-event-key="family-retreat" data-aos="fade-up" data-aos-delay="300">
+        <div class="event-cover">
+          <img src="images/B1.jpeg" alt="Family Retreat and Bonding cover photo" loading="lazy">
+        </div>
+        <div class="event-gallery-info">
+          <div>
+            <h3>FAMILY RETREAT &amp; BONDING</h3>
+            <p>Discipleship sessions, worship, and student bonding moments.</p>
+          </div>
+          <a href="family12.html" class="btn btn-primary btn-sm">View</a>
+        </div>
+      </article>
+
+      <article class="event-gallery-box" data-event-key="bonding-night" data-aos="fade-up" data-aos-delay="360">
+        <div class="event-cover">
+          <img src="images/m21.jpeg" alt="Bonding Night cover photo" loading="lazy">
+        </div>
+        <div class="event-gallery-info">
+          <div>
+            <h3>BONDING NIGHT</h3>
+            <p>Discipleship sessions, worship, and student bonding moments.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm view-event-btn" data-event="bonding-night">View</button>
+        </div>
+      </article>
+
+      <article class="event-gallery-box" data-event-key="first-year-retreat" data-aos="fade-up" data-aos-delay="400">
+        <div class="event-cover">
+          <img src="images/24.jpeg" alt="Joint First Year Retreat and Bonding cover photo" loading="lazy">
+        </div>
+        <div class="event-gallery-info">
+          <div>
+            <h3>JOINT FIRST YEAR RETREAT &amp; BONDING</h3>
+            <p>19/10/2025</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm view-event-btn" data-event="first-year-retreat">View</button>
+        </div>
+      </article>
+
+      <article class="event-gallery-box" data-event-key="family-dec-2026" data-aos="fade-up" data-aos-delay="440">
+        <div class="event-cover">
+          <img src="images/r8.jpeg" alt="Family Retreat and Bonding December 2026 cover photo" loading="lazy">
+        </div>
+        <div class="event-gallery-info">
+          <div>
+            <h3>FAMILY RETREAT &amp; BONDING</h3>
+            <p></p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm view-event-btn" data-event="family-dec-2026">View</button>
+        </div>
+      </article>
+
+      <article class="event-gallery-box" data-event-key="bomet-mission" data-aos="fade-up" data-aos-delay="480">
+        <div class="event-cover">
+          <img src="images/352828952077296708.jpg" alt="Bomet Mega-Mission cover photo" loading="lazy">
+        </div>
+        <div class="event-gallery-info">
+          <div>
+            <h3>BOMET MEGA-MISSION</h3>
+            <p>30th January – 7th February, 2027</p>
+            <p>Upcoming</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm view-event-btn" data-event="bomet-mission">View</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="gallery-footer">
+      <p>Want to browse every photo in one place?</p>
+      <a href="open.html" class="btn btn-primary">Open Full Gallery</a>
+    </div>
+  </div>
+</section>
+
+<!-- Event Photos Modal -->
+<div class="gallery-modal" id="eventGalleryModal" role="dialog" aria-modal="true" aria-labelledby="modalEventTitle">
+  <div class="gallery-modal-card">
+    <div class="gallery-modal-header">
+      <h3 id="modalEventTitle">Event Photos</h3>
+      <button type="button" class="gallery-modal-close" id="closeGalleryModal" aria-label="Close event photos">&times;</button>
+    </div>
+    <div class="modal-photos-grid" id="modalPhotosGrid"></div>
+  </div>
+</div>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <h2>Contact Us</h2>
+      <p>Have a question, prayer request, or want to join a campus fellowship? Send us a message.</p>
+    </div>
+
+    <div class="contact-wrapper" data-aos="fade-up" data-aos-delay="100">
+      <form id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" name="fullName" placeholder="e.g. Jane Doe" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="e.g. jane@example.com" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone Number (Optional)</label>
+            <input type="tel" id="phone" name="phone" placeholder="e.g. 0712345678" pattern="(07|01)[0-9]{8}">
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject *</label>
+            <input type="text" id="subject" name="subject" placeholder="How can we help?" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message *</label>
+          <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+        </div>
+
+        <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-box">
+      <h3>About Noretsoret</h3>
+      <p>
+        Noretsoret is a student-led Christian union at the University of Nairobi dedicated to
+        discipling students, developing Christ-centered leaders, and spreading the Word of God
+        within and beyond campus.
+      </p>
+
+      <h3>Mission</h3>
+      <p>To disciple members and reach the world with the Word of God.</p>
+
+      <h3>Vision</h3>
+      <p>To be ambassadors and witnesses of Christ sharing the light of salvation in and out of campus.</p>
+    </div>
+
+    <div class="footer-box">
+      <h3>Our Campuses</h3>
+      <ul class="footer-list">
+        <li>Main Campus</li>
+        <li>Chiromo Campus</li>
+        <li>Kikuyu Campus</li>
+        <li>Upper Kabete Campus</li>
+        <li>Lower Kabete Campus</li>
+        <li>Parklands Campus</li>
+        <li>Kenya Science Campus</li>
+      </ul>
+
+      <iframe
+        class="footer-map"
+        title="University of Nairobi Location Map"
+        src="https://www.google.com/maps?q=University%20of%20Nairobi&output=embed"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+
+    <div class="footer-box">
+      <h3>Get In Touch</h3>
+      <p><strong>Phone:</strong> 0768 046 206 / 0717 495 802</p>
+      <p><strong>Email:</strong> uonnoresoret@gmail.com</p>
+      <p><strong>Location:</strong> University of Nairobi, Nairobi, Kenya</p>
+    </div>
+  </div>
+
+  <p class="footer-bottom">
+    &copy; <span id="year"></span> Noretsoret &bull; Designed by Onesmus Kipngetich
+  </p>
+</footer>
+
+<div id="loader">Loading Noretsoret...</div>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+  function escapeHTML(str) {
+    return String(str).replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char]));
+  }
+
+  if (typeof AOS !== "undefined") {
+    AOS.init({
+      once: true,
+      duration: 650,
+      offset: 60
+    });
+  }
+
+  const yearEl = document.getElementById("year");
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  function hideLoader() {
+    const loader = document.getElementById("loader");
+    if (!loader) return;
+    loader.classList.add("hidden");
+    loader.style.display = "none";
+  }
+
+  window.addEventListener("load", hideLoader);
+  setTimeout(hideLoader, 2000);
+
+  // Side drawer menu controls
+  const sideMenu = document.getElementById("sideMenu");
+  const menuBackdrop = document.getElementById("menuBackdrop");
+  const menuToggle = document.getElementById("menuToggle");
+  const closeMenuBtn = document.getElementById("closeMenuBtn");
+
+  function setMenuState(isOpen) {
+    sideMenu.classList.toggle("active", isOpen);
+    menuBackdrop.classList.toggle("active", isOpen);
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    document.body.style.overflow = isOpen ? "hidden" : "";
+  }
+
+  if (menuToggle && sideMenu && menuBackdrop) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = !sideMenu.classList.contains("active");
+      setMenuState(isOpen);
+    });
+
+    closeMenuBtn?.addEventListener("click", () => setMenuState(false));
+    menuBackdrop.addEventListener("click", () => setMenuState(false));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && sideMenu.classList.contains("active")) {
+        setMenuState(false);
+      }
+    });
+
+    sideMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMenuState(false));
+    });
+  }
+
+  // Expand and collapse the mobile navigation submenus
+  document.querySelectorAll(".submenu-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!expanded));
+      btn.nextElementSibling.classList.toggle("open", !expanded);
+    });
+  });
+
+  // Spiritual Year leadership tabs
+  const yearTabs = document.querySelectorAll(".year-tab");
+  const yearGroups = document.querySelectorAll(".leadership-year-group");
+
+  yearTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const selectedYear = tab.dataset.year;
+
+      yearTabs.forEach((t) => {
+        const isSelected = t === tab;
+        t.classList.toggle("active", isSelected);
+        t.setAttribute("aria-selected", String(isSelected));
+      });
+
+      yearGroups.forEach((group) => {
+        group.classList.toggle("active", group.dataset.year === selectedYear);
+      });
+    });
+  });
+
+  // Modal albums for cards that open inside the modal
+  const eventGalleries = {
+    "bonding-night": {
+      title: "Bonding Night",
+      photos: [
+        { src: "images/m21.jpeg", caption: "Bonding Night fellowship and worship" }
+      ]
+    },
+    "first-year-retreat": {
+      title: "Joint First Year Retreat & Bonding (19/10/2025)",
+      photos: [
+        { src: "images/24.jpeg", caption: "Joint First Year Retreat & Bonding highlights" }
+      ]
+    },
+    "family-dec-2026": {
+      title: "Family Retreat & Bonding (12/12/2026)",
+      photos: [
+        { src: "images/B1.jpeg", caption: "Family Retreat & Bonding highlights" }
+      ]
+    },
+    "bomet-mission": {
+      title: "Bomet Mega-Mission (30th Jan – 7th Feb, 2027)",
+      photos: [
+        { src: "images/352828952077296708.jpg", caption: "Upcoming Bomet Mega-Mission preview" }
+      ]
+    }
+  };
+
+  const galleryModal = document.getElementById("eventGalleryModal");
+  const modalEventTitle = document.getElementById("modalEventTitle");
+  const modalPhotosGrid = document.getElementById("modalPhotosGrid");
+  const closeGalleryModal = document.getElementById("closeGalleryModal");
+
+  function openEventGallery(eventKey) {
+    const album = eventGalleries[eventKey];
+    if (!album || !galleryModal || !modalPhotosGrid) return;
+
+    modalEventTitle.textContent = album.title;
+    modalPhotosGrid.innerHTML = album.photos
+      .map(
+        (photo) => `
+          <div class="modal-photo-tile">
+            <img src="${escapeHTML(photo.src)}" alt="${escapeHTML(photo.caption)}" loading="lazy">
+            <div class="modal-photo-caption">${escapeHTML(photo.caption)}</div>
+          </div>
+        `
+      )
+      .join("");
+
+    galleryModal.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeEventGallery() {
+    if (!galleryModal) return;
+    galleryModal.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  document.querySelectorAll(".view-event-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openEventGallery(btn.dataset.event);
+    });
+  });
+
+  closeGalleryModal?.addEventListener("click", closeEventGallery);
+
+  galleryModal?.addEventListener("click", (e) => {
+    if (e.target === galleryModal) {
+      closeEventGallery();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && galleryModal?.classList.contains("open")) {
+      closeEventGallery();
+    }
+  });
+
+  // Contact form submission with SweetAlert2 feedback
+  const contactForm = document.getElementById("contactForm");
+  const formStatus = document.getElementById("formStatus");
+
+  if (contactForm) {
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        if (formStatus) {
+          formStatus.style.color = "#b91c1c";
+          formStatus.textContent = "Please complete all required fields with valid information.";
+        }
+        return;
+      }
+
+      if (formStatus) {
+        formStatus.className = "form-status";
+        formStatus.textContent = "";
+      }
+
+      const fullName = escapeHTML(contactForm.fullName?.value.trim() || "Friend");
+      const email = escapeHTML(contactForm.email?.value.trim() || "");
+      const subjectRaw = (contactForm.subject?.value || "").trim().toLowerCase();
+
+      let title = `Thank you, ${fullName}!`;
+      let mainMessage = "We've received your message at <strong>Noretsoret</strong> and appreciate you reaching out to us.";
+
+      if (subjectRaw.includes("prayer")) {
+        title = `Prayer Request Received, ${fullName}`;
+        mainMessage = "Thank you for trusting <strong>Noretsoret</strong> with your prayer request. Our fellowship family is standing in faith and praying with you.";
+      } else if (subjectRaw.includes("suggestion") || subjectRaw.includes("comment") || subjectRaw.includes("feedback")) {
+        title = `Thank You for Your Feedback, ${fullName}!`;
+        mainMessage = "We've received your suggestion/comment at <strong>Noretsoret</strong>. Your input helps our union grow and serve better.";
+      }
+
+      const replyLine = email
+        ? `If a follow-up is needed, we will reach out to you at <b>${email}</b>.`
+        : "Our team will review it and follow up if needed.";
+
+      Swal.fire({
+        icon: "success",
+        title: title,
+        html: `${mainMessage}<br><br>${replyLine}`,
+        confirmButtonText: "God Bless!",
+        confirmButtonColor: "#1e3c72"
+      });
+
+      contactForm.reset();
+    });
+  }
+</script>
+</body>
+</html>

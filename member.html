@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our History | Noret Soret UoN</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- AOS Animation CSS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #14086b;
+      --primary-dark: #090438;
+      --accent: #f5b700;
+      --accent-hover: #ffd038;
+      --bg-light: #f8fafc;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ================= NAVBAR ================= */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(107, 8, 79, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 6%;
+      z-index: 1000;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-wrap img {
+      height: 52px;
+      width: auto;
+      border-radius: 6px;
+    }
+
+    .logo-text {
+      color: var(--white);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-text span {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .top-navbar {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .top-navbar a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: color 0.25s ease;
+    }
+
+    .top-navbar a:hover,
+    .top-navbar a.active {
+      color: var(--accent);
+    }
+
+    /* DROPDOWN */
+    .dropdown {
+      position: relative;
+      padding: 8px 0;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background-color: var(--primary-dark);
+      min-width: 190px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+      border-radius: 10px;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .dropdown-content a {
+      padding: 12px 18px;
+      font-size: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .dropdown-content a:last-child {
+      border-bottom: none;
+    }
+
+    .dropdown-content a:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--accent);
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: flex;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      padding: 150px 6% 90px;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, #24129e 100%);
+      color: var(--white);
+      position: relative;
+    }
+
+    .hero-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(245, 183, 0, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(245, 183, 0, 0.4);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: #cbd5e1;
+      margin-bottom: 30px;
+      max-width: 560px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 24px;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 24px;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .stat-item span {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .hero-image-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+      border: 4px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .hero-image-card img {
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(9, 4, 56, 0.92));
+      padding: 25px 20px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* ================= TIMELINE SECTION ================= */
+    .timeline-section {
+      padding: 90px 6%;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 60px;
+    }
+
+    .section-header h2 {
+      font-size: 34px;
+      color: var(--primary-dark);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 36px;
+      border-left: 3px solid #cbd5e1;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--white);
+      padding: 30px 32px;
+      border-radius: 14px;
+      margin-bottom: 32px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      border: 1px solid #e2e8f0;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .timeline-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.09);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -46px;
+      top: 32px;
+      width: 18px;
+      height: 18px;
+      background: var(--accent);
+      border: 4px solid var(--primary);
+      border-radius: 50%;
+    }
+
+    .era-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--primary);
+      background: #e0e7ff;
+      padding: 4px 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .timeline-item h3 {
+      font-size: 21px;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .timeline-item p {
+      color: var(--text-muted);
+      font-size: 15.5px;
+    }
+
+    /* ================= PILLARS & MOTTO ================= */
+    .pillars-section {
+      background: var(--primary-dark);
+      color: var(--white);
+      padding: 85px 6%;
+    }
+
+    .pillars-container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .motto-banner {
+      background: linear-gradient(90deg, rgba(245, 183, 0, 0.15), rgba(255, 255, 255, 0.05));
+      border-left: 5px solid var(--accent);
+      padding: 28px 34px;
+      border-radius: 12px;
+      margin-bottom: 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .motto-banner h3 {
+      font-size: 24px;
+      color: var(--accent);
+    }
+
+    .motto-banner p {
+      color: #e2e8f0;
+      max-width: 650px;
+      font-size: 15.5px;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 26px;
+    }
+
+    .pillar-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 14px;
+    }
+
+    .pillar-card h4 {
+      color: var(--accent);
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .pillar-card p {
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: #05021f;
+      color: #94a3b8;
+      padding: 55px 6% 25px;
+      font-size: 14px;
+    }
+
+    .footer-grid {
+      max-width: 1140px;
+      margin: 0 auto 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 35px;
+    }
+
+    .footer-col h4 {
+      color: var(--white);
+      font-size: 16px;
+      margin-bottom: 14px;
+    }
+
+    .footer-col p,
+    .footer-col a {
+      color: #94a3b8;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .footer-col a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      max-width: 1140px;
+      margin: 0 auto;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 880px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .hero h1 {
+        font-size: 38px;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .top-navbar {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--primary-dark);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 6%;
+        gap: 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .top-navbar.open {
+        display: flex;
+      }
+      .dropdown-content {
+        position: static;
+        box-shadow: none;
+        background: rgba(255, 255, 255, 0.05);
+        margin-top: 8px;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <a href="index.html" class="logo-wrap">
+      <img src="images/hey.png" alt="Noretsoret Logo">
+      <div class="logo-text">
+        NORETSORET
+      </div>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">&#9776;</button>
+
+    <nav class="top-navbar" id="navbar">
+      <a href="index.html">Home</a>
+      <div class="dropdown">
+        <a href="#" class="active">About Us &#9662;</a>
+        <div class="dropdown-content">
+          <a href="history.html" class="active">Our History</a>
+          <a href="#timeline">Milestones</a>
+          <a href="#pillars">Mission &amp; Vision</a>
+        </div>
+      </div>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div data-aos="fade-right">
+        <span class="badge">Est. Recent 2023 &bull; University of Nairobi</span>
+        <h1>Our History &amp; Evangelistic Legacy</h1>
+        <p>
+          Noret Soret UoN is an evangelistic team in The University of Nairobi Christian Union dedicated to spreading the gospel of Christ Jesus across the Northern and Southern Rift regions of Kenya and beyond.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>2023</strong>
+            <span>Founding Era</span>
+          </div>
+          <div class="stat-item">
+            <strong>"Home"</strong>
+            <span>Noret Soret Identity</span>
+          </div>
+          <div class="stat-item">
+            <strong>Nationwide</strong>
+            <span>Student &amp; Associate Network</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-image-card" data-aos="fade-left" data-aos-delay="150">
+        <img src="images/ALL1.jpeg">
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE STORY -->
+  <section class="timeline-section" id="timeline">
+    <div class="section-header" data-aos="fade-up">
+      <h2>Our Journey Through the Years</h2>
+      <p>From humble beginnings on campus to a nationwide fellowship of students and associates impacting communities for Christ.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item" data-aos="fade-up">
+        <span class="era-tag">Late 1980s &bull; The Foundation</span>
+        <h3>Pioneers of Faith &amp; Leadership</h3>
+        <p>
+          Founded in the late 1980s by passionate student pioneers—many of whom now serve as prominent leaders across Kenya—Noret Soret UoN began as a spiritual home for students from the Northern and Southern Rift regions and beyond. From the start, it provided a platform where young believers discovered their God-given purpose and calling.
+        </p>
+      </div>
+
+      <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+        <span class="era-tag">Growth &amp; Fellowship</span>
+        <h3>"Noret Soret is Home"</h3>
+        <p>
+          Over the decades, the team has nurtured talents, shaped servant-leadership skills, and united zealous believers in Christ Jesus as one close-knit family. True to the cherished saying, <strong>"Noret Soret is Home,"</strong> the fellowship has continually offered spiritual grounding and belonging during campus life.
+        </p>
+      </div>
+
+      <div class="timeline-item" data-aos="fade-up" data-aos-delay="150">
+        <span class="era-tag">Inter-University Unity</span>
+        <h3>Noret Kenya &amp; Soret Kenya</h3>
+        <p>
+          Collaboration with other colleges and universities where Noret and Soret exist has strengthened unity across institutions. Together, <strong>Noret Kenya</strong> and <strong>Soret Kenya</strong> bring university and college teams together for annual missions, conferences, and retreats that foster connection, learning, and shared purpose.
+        </p>
+      </div>
+
+      <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+        <span class="era-tag">Today &amp; Beyond</span>
+        <h3>Lifelong Impact &amp; Associate Network</h3>
+        <p>
+          Noret Soret UoN continues to grow rapidly through vibrant ministry activities. Students serve as full members during campus life and transition into associates upon graduation—joining Noret Kenya, Soret Kenya, or both. With active branches nationwide, associates support current students so graduates leave campus morally grounded, spiritually aware, and intellectually equipped to influence the world in God’s way.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOTTO & PILLARS -->
+  <section class="pillars-section" id="pillars">
+    <div class="pillars-container">
+      <div class="motto-banner" data-aos="fade-up">
+        <div>
+          <h3>Our Motto: "Salvation for All"</h3>
+          <p>Year after year, our vision inspires annual missions that create opportunities to evangelize, spread the gospel, and make disciples across Kenya.</p>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card" data-aos="fade-up" data-aos-delay="100">
+          <h4>Evangelism &amp; Missions</h4>
+          <p>Taking the gospel of Christ Jesus into communities across the Northern and Southern Rift regions and beyond through dedicated mission outreach.</p>
+        </div>
+        <div class="pillar-card" data-aos="fade-up" data-aos-delay="200">
+          <h4>Discipleship &amp; Purpose</h4>
+          <p>Equipping university students to grow spiritually, discover their calling, and develop integrity-driven leadership skills.</p>
+        </div>
+        <div class="pillar-card" data-aos="fade-up" data-aos-delay="300">
+          <h4>Campus-to-Associate Bond</h4>
+          <p>Maintaining lifelong fellowship through nationwide associate branches that mentor and support current UoN students.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>NORETSORET UoN</h4>
+        <p>An evangelistic team in The University of Nairobi Christian Union. United to know God more and make Him known.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="test.html">Home</a>
+        <a href="history.html">Our History</a>
+        <a href="#timeline">Milestones</a>
+        <a href="#pillars">Mission &amp; Motto</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <p>Tel: 0768 046 206 / 0717 495 802</p>
+        <p>Email: uonnoresoret@gmail.com</p>
+        <p>University of Nairobi, Kenya</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Noretsoret UoN. All rights reserved.</span>
+      <span>Designed by Onesmus Kipngetich</span>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ once: true, duration: 700 });
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const navbar = document.getElementById("navbar");
+    menuToggle.addEventListener("click", () => {
+      navbar.classList.toggle("open");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noretsoret Full Gallery</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ================= GENERAL RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    color: #1f2937;
+    padding: 50px 20px;
+}
+
+/* ================= PAGE TITLE ================= */
+h1 {
+    text-align: center;
+    margin-bottom: 48px;
+    color: #1e3c72;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.3;
+}
+
+/* ================= GALLERY GRID ================= */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    background: #ffffff;
+}
+
+/* ================= IMAGE STYLING ================= */
+.gallery-grid img {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+    cursor: zoom-in;
+}
+
+.gallery-item:hover img,
+.gallery-item:focus-within img {
+    transform: scale(1.05);
+}
+
+/* ================= CARD DOWNLOAD BUTTON ================= */
+.card-download {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    background: rgba(15, 23, 42, 0.82);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: background 0.2s ease, transform 0.2s ease;
+    z-index: 2;
+}
+
+.card-download:hover,
+.card-download:focus-visible {
+    background: #1e3c72;
+    transform: translateY(-1px);
+}
+
+/* ================= BACK BUTTON ================= */
+.back-btn {
+    display: block;
+    margin: 56px auto 0;
+    padding: 14px 30px;
+    background: #1e3c72;
+    color: #ffffff;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    width: 220px;
+    font-weight: 600;
+    transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.back-btn:hover {
+    background: #162d56;
+    transform: translateY(-1px);
+}
+
+/* ================= LIGHTBOX MODAL ================= */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 1000;
+}
+
+.lightbox.open {
+    display: flex;
+}
+
+.lightbox-content {
+    position: relative;
+    max-width: 92vw;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 74vh;
+    border-radius: 12px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+    object-fit: contain;
+}
+
+.lightbox-footer {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.lightbox-caption {
+    color: #e2e8f0;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.lightbox-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.lightbox-download:hover {
+    background: #1d4ed8;
+}
+
+.lightbox-btn {
+    position: fixed;
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 1.5rem;
+    line-height: 1;
+    transition: background 0.2s ease;
+}
+
+.lightbox-btn:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.lightbox-close {
+    top: 20px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+}
+
+.lightbox-prev,
+.lightbox-next {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+}
+
+.lightbox-prev {
+    left: 20px;
+}
+
+.lightbox-next {
+    right: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Bonding Night</h1>
+
+<div class="gallery-grid" id="galleryGrid">
+    <div class="gallery-item">
+        <img src="images/m22.jpeg" loading="lazy">
+        <button type="button"  aria-label="Download Noretsoret Event Photo 1"></button>
+    </div>
+    <div class="gallery-item">
+        <img src="images/m21.jpeg" loading="lazy">
+        <button type="button"  aria-label="Download Noretsoret Event Photo 2"></button>
+    </div>
+    <div class="gallery-item">
+        <img src="" loading="lazy">
+        <button type="button"  aria-label="Download Noretsoret Event Photo 3"></button>
+    </div>
+    <div class="gallery-item">
+        <img src="" loading="lazy">
+        <button type="button"  aria-label="Download Noretsoret Event Photo 4"></button>
+    </div>
+    <div class="gallery-item">
+        <img src="" loading="lazy">
+        <button type="button"  aria-label="Download Noretsoret Event Photo 5"></button>
+    </div>
+    <div class="gallery-item">
+        <img src="" loading="lazy">
+        <button type="button" aria-label="Download Noretsoret Event Photo 6"></button>
+    </div>
+    <div class="gallery-item">
+        <img src="" loading="lazy">
+        <button type="button" aria-label="Download Noretsoret Event Photo 7"></button>
+    </div>
+    <div class="gallery-item">
+        <img src="" loading="lazy">
+        <button type="button" aria-label="Download Noretsoret Event Photo 8"></button>
+    </div>
+      <div class="gallery-item">
+        <img src=""  loading="lazy">
+        <button type="button" aria-label="Noretsoret Photo Event Photo 9"></button>
+    </div>
+      <div class="gallery-item">
+        <img src="" loading="lazy">
+        <button type="button"  aria-label="Download Noretsoret Event Photo 8"></button>
+    </div>
+</div>
+
+<!-- Update href="index.html" to match your main page path -->
+<a href="test.html" class="back-btn">Back to Home</a>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button type="button" class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="Close photo viewer">&times;</button>
+    <button type="button" class="lightbox-btn lightbox-prev" id="lightboxPrev" aria-label="Previous photo">&lsaquo;</button>
+    <div class="lightbox-content">
+        <img id="lightboxImg" src="" alt="">
+        <div class="lightbox-footer">
+            <p class="lightbox-caption" id="lightboxCaption"></p>
+            <button type="button" id="lightboxDownload" class="lightbox-download">&#8681; Download Photo</button>
+        </div>
+    </div>
+    <button type="button" class="lightbox-btn lightbox-next" id="lightboxNext" aria-label="Next photo">&rsaquo;</button>
+</div>
+
+<script>
+(() => {
+    const items = Array.from(document.querySelectorAll('#galleryGrid .gallery-item'));
+    const images = items.map((item) => item.querySelector('img'));
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxDownload = document.getElementById('lightboxDownload');
+    const closeBtn = document.getElementById('lightboxClose');
+    const prevBtn = document.getElementById('lightboxPrev');
+    const nextBtn = document.getElementById('lightboxNext');
+
+    let currentIndex = 0;
+
+    function getDownloadName(src, alt, index) {
+        const extMatch = src.split('?')[0].match(/\.(jpe?g|png|webp|gif)$/i);
+        const ext = extMatch ? extMatch[0].toLowerCase() : '.jpeg';
+        const cleanBase = alt
+            .trim()
+            .replace(/[^a-zA-Z0-9-_]+/g, '-')
+            .replace(/^-+|-+$/g, '');
+        return `${cleanBase || `Noretsoret-Photo-${index + 1}`}${ext}`;
+    }
+
+    async function downloadImage(src, filename, buttonEl) {
+        const originalText = buttonEl ? buttonEl.textContent : '';
+        if (buttonEl) {
+            buttonEl.disabled = true;
+            buttonEl.textContent = 'Downloading...';
+        }
+
+        try {
+            const response = await fetch(src, { mode: 'cors' });
+            if (!response.ok) throw new Error('Network response failed');
+
+            const blob = await response.blob();
+            const blobUrl = URL.createObjectURL(blob);
+
+            const link = document.createElement('a');
+            link.href = blobUrl;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+        } catch (err) {
+            // Fallback when opened directly via file:// or blocked by CORS:
+            // open the image in a new tab so the user can save it manually.
+            const fallbackLink = document.createElement('a');
+            fallbackLink.href = src;
+            fallbackLink.download = filename;
+            fallbackLink.target = '_blank';
+            fallbackLink.rel = 'noopener noreferrer';
+            document.body.appendChild(fallbackLink);
+            fallbackLink.click();
+            fallbackLink.remove();
+        } finally {
+            if (buttonEl) {
+                buttonEl.disabled = false;
+                buttonEl.textContent = originalText;
+            }
+        }
+    }
+
+    function renderSlide(index) {
+        currentIndex = (index + images.length) % images.length;
+        const target = images[currentIndex];
+        const src = target.getAttribute('src');
+
+        lightboxImg.src = src;
+        lightboxImg.alt = target.alt;
+        lightboxCaption.textContent = `${target.alt} (${currentIndex + 1} of ${images.length})`;
+    }
+
+    function openLightbox(index) {
+        renderSlide(index);
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+    }
+
+    function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    items.forEach((item, idx) => {
+        const img = item.querySelector('img');
+        const cardDownload = item.querySelector('.card-download');
+        const src = img.getAttribute('src');
+        const filename = getDownloadName(src, img.alt, idx);
+
+        img.addEventListener('click', () => openLightbox(idx));
+
+        cardDownload.addEventListener('click', (event) => {
+            event.stopPropagation();
+            downloadImage(src, filename, cardDownload);
+        });
+    });
+
+    lightboxDownload.addEventListener('click', () => {
+        const target = images[currentIndex];
+        const src = target.getAttribute('src');
+        const filename = getDownloadName(src, target.alt, currentIndex);
+        downloadImage(src, filename, lightboxDownload);
+    });
+
+    closeBtn.addEventListener('click', closeLightbox);
+    prevBtn.addEventListener('click', () => renderSlide(currentIndex - 1));
+    nextBtn.addEventListener('click', () => renderSlide(currentIndex + 1));
+
+    lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (!lightbox.classList.contains('open')) return;
+        if (event.key === 'Escape') closeLightbox();
+        if (event.key === 'ArrowLeft') renderSlide(currentIndex - 1);
+        if (event.key === 'ArrowRight') renderSlide(currentIndex + 1);
+    });
+})();
+</script>
+
+</body>
+</html>

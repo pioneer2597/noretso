@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Spiritually inspiring books for study, discipleship, and growth in Noretsoret fellowship">
+<title>Inspiring Spiritual Books | Noretsoret</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f7f6f2;
+  color: #18181b;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  padding: 56px 24px;
+  line-height: 1.5;
+}
+
+.library-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.library-header {
+  margin-bottom: 36px;
+}
+
+.library-header h1 {
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #111113;
+  margin-bottom: 10px;
+}
+
+.library-header p {
+  color: #52525b;
+  font-size: 1rem;
+  max-width: 580px;
+}
+
+.controls-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e4e4e7;
+  margin-bottom: 8px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: #18181b;
+  background: #ffffff;
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.search-input:focus {
+  border-color: #18181b;
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.filter-btn {
+  background: none;
+  border: none;
+  padding: 4px 0;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #71717a;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.15s ease;
+}
+
+.filter-btn:hover {
+  color: #18181b;
+}
+
+.filter-btn.active {
+  color: #18181b;
+  font-weight: 600;
+}
+
+.filter-btn.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: #18181b;
+}
+
+.books-grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.book-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px 28px;
+  align-items: center;
+  padding: 22px 4px;
+  border-bottom: 1px solid #e4e4e7;
+}
+
+.book-meta-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.book-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #71717a;
+}
+
+.book-author {
+  font-size: 0.88rem;
+  color: #52525b;
+}
+
+.status-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.price-tag {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #111113;
+}
+
+.book-card h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #111113;
+  margin-bottom: 4px;
+}
+
+.book-desc {
+  font-size: 0.9rem;
+  color: #52525b;
+  max-width: 560px;
+}
+
+.book-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.open-btn,
+.order-btn {
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: #18181b;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.open-btn:hover,
+.order-btn:hover {
+  background: #3f3f46;
+}
+
+.dl-btn {
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #18181b;
+  border-bottom: 1px solid #a1a1aa;
+  padding-bottom: 2px;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.dl-btn:hover {
+  color: #52525b;
+  border-color: #18181b;
+}
+
+.empty-state {
+  padding: 48px 16px;
+  text-align: center;
+  color: #71717a;
+  font-size: 0.95rem;
+}
+
+/* Payment Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 17, 19, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.modal-header h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #111113;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: #71717a;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.close-btn:hover {
+  color: #111113;
+}
+
+.order-summary {
+  background: #f7f6f2;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.order-summary-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #111113;
+}
+
+.order-summary-author {
+  font-size: 0.8rem;
+  color: #52525b;
+}
+
+.order-summary-price {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111113;
+  white-space: nowrap;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #27272a;
+  margin-bottom: 6px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: #18181b;
+  background: #ffffff;
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  outline: none;
+}
+
+.form-control:focus {
+  border-color: #18181b;
+}
+
+.pay-submit-btn {
+  width: 100%;
+  padding: 11px 16px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: #18181b;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.pay-submit-btn:hover {
+  background: #3f3f46;
+}
+
+.payment-feedback {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 0.86rem;
+  display: none;
+}
+
+.payment-feedback.show {
+  display: block;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 36px 18px;
+  }
+
+  .book-card {
+    grid-template-columns: 1fr;
+    padding: 18px 0;
+  }
+
+  .book-actions {
+    margin-top: 4px;
+  }
+}
+</style>
+</head>
+<body>
+
+<main class="library-wrap" id="spiritual-books">
+  <header class="library-header">
+    <h1>Inspiring Spiritual Books</h1>
+    <p>Study resources for spiritual growth, discipleship, prayer, and living as witnesses of Christ.</p>
+  </header>
+
+  <div class="controls-bar">
+    <input
+      type="search"
+      id="bookSearch"
+      class="search-input"
+      placeholder="Search by title, author, status, or spiritual theme..."
+      aria-label="Search spiritual books"
+    >
+
+    <div class="filter-tabs" role="tablist" aria-label="Filter by spiritual theme or availability">
+      <button type="button" role="tab" aria-selected="true" class="filter-btn active" data-filter="All">All</button>
+      <button type="button" role="tab" aria-selected="false" class="filter-btn" data-filter="Discipleship">Discipleship</button>
+      <button type="button" role="tab" aria-selected="false" class="filter-btn" data-filter="Prayer & Faith">Prayer &amp; Faith</button>
+      <button type="button" role="tab" aria-selected="false" class="filter-btn" data-filter="Mission & Witness">Mission &amp; Witness</button>
+      <button type="button" role="tab" aria-selected="false" class="filter-btn" data-filter="On Order">On Order</button>
+    </div>
+  </div>
+
+  <div class="books-grid" id="booksGrid" aria-live="polite"></div>
+</main>
+
+<!-- Payment Prompt Modal -->
+<div class="modal-backdrop" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="modalTitle">Complete Book Order Payment</h2>
+      <button type="button" class="close-btn" id="closeModalBtn" aria-label="Close payment modal">&times;</button>
+    </div>
+
+    <div class="order-summary">
+      <div>
+        <div class="order-summary-title" id="modalBookTitle">Book Title</div>
+        <div class="order-summary-author" id="modalBookAuthor">Author</div>
+      </div>
+      <div class="order-summary-price" id="modalBookPrice">$0.00</div>
+    </div>
+
+    <form id="paymentForm">
+      <div class="form-group">
+        <label for="buyerName">Full Name</label>
+        <input type="text" id="buyerName" class="form-control" required placeholder="Enter your full name">
+      </div>
+
+      <div class="form-group">
+        <label for="buyerContact">Email or Mobile Number</label>
+        <input type="text" id="buyerContact" class="form-control" required placeholder="e.g. name@example.com or +254 7XX XXX XXX">
+      </div>
+
+      <div class="form-group">
+        <label for="paymentMethod">Payment Method</label>
+        <select id="paymentMethod" class="form-control">
+          <option value="Mobile Money">Mobile Money</option>
+          <option value="Debit / Credit Card">Debit / Credit Card</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="paymentDetailsGroup">
+        <label for="paymentReference" id="paymentDetailsLabel">Mobile Number for Payment Prompt</label>
+        <input type="text" id="paymentReference" class="form-control" required placeholder="07XX XXX XXX">
+      </div>
+
+      <button type="submit" class="pay-submit-btn" id="payNowBtn">Pay Now</button>
+    </form>
+
+    <div class="payment-feedback" id="paymentFeedback"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Set status to "available" or "on-order".
+  // For "on-order" books, set a price (e.g. "KES 1,500" or "$14.99") so clicking Order prompts payment.
+  const BOOKS = [
+    {
+      title: "THE BOOK OF HEBREWS",
+      author: "",
+      category: "Discipleship",
+      status: "available",
+      price: "",
+      description: "Reflections on following Christ faithfully, grace, and wholehearted commitment.",
+      url: "images/hebrews.pdf"
+    },
+    {
+      title: "LAWS OF LEADERSHIP",
+      author: "John C Maxwell",
+      category: "Leadership and Governance",
+      status: "available",
+      price: "",
+      description: "LEADERSHIP ABILITY DETERMINES A PERSON’S LEVEL OF EFFECTIVENESS",
+      url: "images/maxwell.pdf"
+    },
+    {
+      title: "With Christ in the School of Prayer",
+      author: "Andrew Murray",
+      category: "Prayer & Faith",
+      status: "on-order",
+      price: "KES 1,200",
+      description: "Deepening communion with God, persistent prayer, and spiritual renewal.",
+      url: "images/personal.pdf"
+    },
+    {
+      title: "Let the Nations Be Glad!",
+      author: "John Piper",
+      category: "Mission & Witness",
+      status: "on-order",
+      price: "KES 1,450",
+      description: "Worship as the fuel and goal of global missions and sharing the gospel.",
+      url: ""
+    }
+  ];
+
+  let activeFilter = "All";
+  let searchQuery = "";
+  let selectedBook = null;
+
+  const booksGrid = document.getElementById("booksGrid");
+  const bookSearch = document.getElementById("bookSearch");
+  const filterBtns = document.querySelectorAll(".filter-btn");
+
+  const paymentModal = document.getElementById("paymentModal");
+  const closeModalBtn = document.getElementById("closeModalBtn");
+  const modalBookTitle = document.getElementById("modalBookTitle");
+  const modalBookAuthor = document.getElementById("modalBookAuthor");
+  const modalBookPrice = document.getElementById("modalBookPrice");
+  const paymentForm = document.getElementById("paymentForm");
+  const paymentMethod = document.getElementById("paymentMethod");
+  const paymentDetailsLabel = document.getElementById("paymentDetailsLabel");
+  const paymentReference = document.getElementById("paymentReference");
+  const payNowBtn = document.getElementById("payNowBtn");
+  const paymentFeedback = document.getElementById("paymentFeedback");
+
+  function renderBooks() {
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = BOOKS.filter((book) => {
+      const isOnOrder = book.status === "on-order";
+      const matchesFilter =
+        activeFilter === "All" ||
+        (activeFilter === "On Order" && isOnOrder) ||
+        book.category === activeFilter;
+
+      const statusText = isOnOrder ? "on order" : "available";
+      const matchesQuery =
+        !q ||
+        book.title.toLowerCase().includes(q) ||
+        book.author.toLowerCase().includes(q) ||
+        book.category.toLowerCase().includes(q) ||
+        book.description.toLowerCase().includes(q) ||
+        book.price.toLowerCase().includes(q) ||
+        statusText.includes(q);
+
+      return matchesFilter && matchesQuery;
+    });
+
+    if (!filtered.length) {
+      booksGrid.innerHTML = '<div class="empty-state">No matching books found. Try another search or filter.</div>';
+      return;
+    }
+
+    booksGrid.innerHTML = filtered
+      .map((book, index) => {
+        const isOnOrder = book.status === "on-order";
+        const statusBadge = isOnOrder
+          ? '<span class="status-badge">On Order</span>'
+          : "";
+        const priceHtml = isOnOrder && book.price
+          ? `<span class="price-tag">${escapeHtml(book.price)}</span>`
+          : "";
+
+        const actionsHtml = isOnOrder
+          ? `${priceHtml}<button type="button" class="order-btn" data-book-index="${index}">Order</button>`
+          : `
+            <a href="${escapeAttr(encodeURI(book.url))}" target="_blank" rel="noopener noreferrer" class="open-btn">Read</a>
+            <a href="${escapeAttr(encodeURI(book.url))}" download="${escapeAttr(book.title)}.pdf" class="dl-btn">Download</a>
+          `;
+
+        return `
+          <article class="book-card">
+            <div>
+              <div class="book-meta-top">
+                <span class="book-tag">${escapeHtml(book.category)}</span>
+                <span class="book-author">· ${escapeHtml(book.author)}</span>
+                ${statusBadge}
+              </div>
+              <h2>${escapeHtml(book.title)}</h2>
+              <p class="book-desc">${escapeHtml(book.description)}</p>
+            </div>
+            <div class="book-actions">
+              ${actionsHtml}
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    booksGrid.querySelectorAll(".order-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const bookObj = filtered[Number(btn.dataset.bookIndex)];
+        if (bookObj) {
+          openPaymentModal(bookObj);
+        }
+      });
+    });
+  }
+
+  function updatePaymentField() {
+    if (paymentMethod.value === "Debit / Credit Card") {
+      paymentDetailsLabel.textContent = "Card Number (Demo)";
+      paymentReference.placeholder = "4242 •••• •••• 4242";
+    } else {
+      paymentDetailsLabel.textContent = "Mobile Number for Payment Prompt";
+      paymentReference.placeholder = "07XX XXX XXX";
+    }
+  }
+
+  function openPaymentModal(book) {
+    selectedBook = book;
+    modalBookTitle.textContent = book.title;
+    modalBookAuthor.textContent = book.author;
+    modalBookPrice.textContent = book.price || "Price on request";
+    payNowBtn.textContent = book.price ? `Pay ${book.price}` : "Confirm Order";
+    paymentFeedback.classList.remove("show");
+    paymentFeedback.textContent = "";
+    paymentForm.reset();
+    updatePaymentField();
+    paymentModal.classList.add("open");
+  }
+
+  function closePaymentModal() {
+    paymentModal.classList.remove("open");
+    selectedBook = null;
+  }
+
+  paymentMethod.addEventListener("change", updatePaymentField);
+  closeModalBtn.addEventListener("click", closePaymentModal);
+
+  paymentModal.addEventListener("click", (e) => {
+    if (e.target === paymentModal) {
+      closePaymentModal();
+    }
+  });
+
+  paymentForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!selectedBook) return;
+
+    const name = document.getElementById("buyerName").value.trim();
+    const method = paymentMethod.value;
+    const amount = selectedBook.price || "the listed price";
+
+    paymentFeedback.innerHTML =
+      `<strong>Payment Prompt Initiated:</strong> ${escapeHtml(name)} — ` +
+      `${escapeHtml(amount)} via ${escapeHtml(method)} for <em>${escapeHtml(selectedBook.title)}</em>. ` 
+    paymentFeedback.classList.add("show");
+  });
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function escapeAttr(str) {
+    return escapeHtml(str).replace(/'/g, "&#39;");
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeFilter = btn.dataset.filter;
+      filterBtns.forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      renderBooks();
+    });
+  });
+
+  bookSearch.addEventListener("input", (e) => {
+    searchQuery = e.target.value;
+    renderBooks();
+  });
+
+  renderBooks();
+})();
+</script>
+</body>
+</html>

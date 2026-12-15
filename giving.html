@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Online giving transaction page for Noretsoret">
+<title>Online Giving | Noretsoret</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: lightpink;
+  color: #222;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(235, 231, 231, 0.55);
+  z-index: -1;
+}
+
+#giving-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+#giving-section .tx-card {
+  width: 100%;
+  max-width: 520px;
+  background: whitesmoke;
+  padding: 34px 30px;
+  border-radius: 18px;
+  border-top: 6px solid #bf3f3f;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+}
+
+#giving-section .tx-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+#giving-section .tx-header h2 {
+  color: #b72323;
+  font-size: 1.75rem;
+  margin-bottom: 6px;
+}
+
+#giving-section .tx-header p {
+  color: #555;
+  font-size: 0.92rem;
+}
+
+#giving-section .method-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+#giving-section .method-btn {
+  padding: 12px;
+  border: 2px solid #d8caca;
+  background: white;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #444;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#giving-section .method-btn.active {
+  border-color: #bf3f3f;
+  background: #bf3f3f;
+  color: white;
+}
+
+#giving-section .mpesa-recipient-box {
+  background: #fff;
+  border: 1.5px solid #e2c8c8;
+  border-left: 4px solid #bf3f3f;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#giving-section .mpesa-recipient-box small {
+  display: block;
+  color: #666;
+  font-size: 0.78rem;
+}
+
+#giving-section .mpesa-recipient-box strong {
+  color: #222;
+  font-size: 1.05rem;
+  letter-spacing: 0.4px;
+}
+
+#giving-section .copy-num-btn {
+  background: #bf3f3f;
+  color: white;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#giving-section .copy-num-btn:hover {
+  background: #9e2f2f;
+}
+
+#giving-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#giving-section .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#giving-section .form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+#giving-section .form-group label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #333;
+}
+
+#giving-section input,
+#giving-section select {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 0.96rem;
+  background: white;
+  outline: none;
+}
+
+#giving-section input:focus,
+#giving-section select:focus {
+  border-color: #bf3f3f;
+}
+
+#giving-section .hidden {
+  display: none;
+}
+
+#giving-section .pay-btn {
+  margin-top: 6px;
+  background: #bf3f3f;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+#giving-section .pay-btn:hover {
+  background: #9e2f2f;
+}
+
+#giving-section .pay-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+#giving-section .tx-status {
+  margin-top: 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+#giving-section .tx-status.pending {
+  padding: 12px 14px;
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeeba;
+}
+
+#giving-section .tx-status.success {
+  padding: 12px 14px;
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+#giving-section .tx-status.error {
+  padding: 12px 14px;
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+#giving-section .secure-note {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+@media (max-width: 480px) {
+  #giving-section .tx-card {
+    padding: 26px 20px;
+  }
+  #giving-section .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<section id="giving-section">
+  <div class="tx-card">
+    <div class="tx-header">
+      <h2>Online Giving</h2>
+      <p>Any amount is appreciated—give freely toward fellowship, discipleship, and missions.</p>
+    </div>
+
+    <div class="method-tabs" role="tablist" aria-label="Payment Method">
+      <button type="button" class="method-btn active" data-method="mpesa">M-Pesa</button>
+      <button type="button" class="method-btn" data-method="card">Card</button>
+    </div>
+
+    <div id="mpesaRecipientInfo" class="mpesa-recipient-box">
+      <div>
+        <small>Send M-Pesa to</small>
+        <strong>0794052844</strong>
+      </div>
+      <button type="button" class="copy-num-btn" id="copyRecipientBtn">Copy Number</button>
+    </div>
+
+    <form id="transactionForm" novalidate>
+      <div class="form-group">
+        <label for="fundCategory">Giving Category *</label>
+        <select id="fundCategory" name="fundCategory" required>
+          <option value="Offering">Tithe / Offering</option>
+          <option value="Mission">Mission Support</option>
+          <option value="Retreat">Retreat &amp; Discipleship</option>
+          <option value="Welfare">Fellowship Welfare</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="txAmount">Amount (KES) — Any Amount Welcome *</label>
+        <input type="number" id="txAmount" name="txAmount" min="1" step="any" placeholder="Enter any amount in KES" required>
+      </div>
+
+      <div class="form-group" id="mpesaGroup">
+        <label for="mpesaPhone">Your M-Pesa Phone Number *</label>
+        <input type="tel" id="mpesaPhone" name="mpesaPhone" placeholder="e.g. 0712345678" pattern="(07|01)[0-9]{8}" required>
+      </div>
+
+      <div class="hidden" id="cardGroup">
+        <div class="form-group">
+          <label for="cardNumber">Card Number *</label>
+          <input type="text" id="cardNumber" name="cardNumber" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder="1234 5678 9012 3456">
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="cardExpiry">Expiry (MM/YY) *</label>
+            <input type="text" id="cardExpiry" name="cardExpiry" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY">
+          </div>
+          <div class="form-group">
+            <label for="cardCvv">CVV *</label>
+            <input type="text" id="cardCvv" name="cardCvv" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123">
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="pay-btn" id="payBtn">Initiate M-Pesa to 0794052844</button>
+    </form>
+
+    <div id="txStatus" class="tx-status" role="status" aria-live="polite"></div>
+
+    <p class="secure-note">M-Pesa payments are directed to <strong>0794052844</strong>. Any amount is appreciated.</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  const MPESA_RECIPIENT = "0794052844";
+  const MPESA_ENDPOINT = "https://your-backend.onrender.com/api/mpesa/stkpush";
+  const CARD_ENDPOINT  = "https://your-backend.onrender.com/api/payments/card";
+
+  let selectedMethod = "mpesa";
+
+  const section          = document.getElementById("giving-section");
+  const methodBtns       = section.querySelectorAll(".method-btn");
+  const mpesaRecipientInfo = section.querySelector("#mpesaRecipientInfo");
+  const copyRecipientBtn = section.querySelector("#copyRecipientBtn");
+  const mpesaGroup       = section.querySelector("#mpesaGroup");
+  const cardGroup        = section.querySelector("#cardGroup");
+  const mpesaPhone       = section.querySelector("#mpesaPhone");
+  const cardNumber       = section.querySelector("#cardNumber");
+  const cardExpiry       = section.querySelector("#cardExpiry");
+  const cardCvv          = section.querySelector("#cardCvv");
+  const payBtn           = section.querySelector("#payBtn");
+  const txAmount         = section.querySelector("#txAmount");
+  const txForm           = section.querySelector("#transactionForm");
+  const txStatus         = section.querySelector("#txStatus");
+
+  copyRecipientBtn.addEventListener("click", async () => {
+    const originalText = copyRecipientBtn.textContent;
+    try {
+      await navigator.clipboard.writeText(MPESA_RECIPIENT);
+      copyRecipientBtn.textContent = "Copied!";
+    } catch (err) {
+      copyRecipientBtn.textContent = MPESA_RECIPIENT;
+    }
+    setTimeout(() => {
+      copyRecipientBtn.textContent = originalText;
+    }, 1800);
+  });
+
+  cardNumber.addEventListener("input", () => {
+    const digits = cardNumber.value.replace(/\D/g, "").slice(0, 19);
+    cardNumber.value = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+  });
+
+  cardExpiry.addEventListener("input", () => {
+    const digits = cardExpiry.value.replace(/\D/g, "").slice(0, 4);
+    cardExpiry.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+  });
+
+  cardCvv.addEventListener("input", () => {
+    cardCvv.value = cardCvv.value.replace(/\D/g, "").slice(0, 4);
+  });
+
+  methodBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedMethod = btn.dataset.method;
+      methodBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      txStatus.className = "tx-status";
+      txStatus.textContent = "";
+
+      if (selectedMethod === "mpesa") {
+        mpesaRecipientInfo.classList.remove("hidden");
+        mpesaGroup.classList.remove("hidden");
+        cardGroup.classList.add("hidden");
+        mpesaPhone.required = true;
+        cardNumber.required = false;
+        cardExpiry.required = false;
+        cardCvv.required = false;
+        payBtn.textContent = `Initiate M-Pesa to ${MPESA_RECIPIENT}`;
+      } else {
+        mpesaRecipientInfo.classList.add("hidden");
+        mpesaGroup.classList.add("hidden");
+        cardGroup.classList.remove("hidden");
+        mpesaPhone.required = false;
+        cardNumber.required = true;
+        cardExpiry.required = true;
+        cardCvv.required = true;
+        payBtn.textContent = "Pay with Card";
+      }
+    });
+  });
+
+  function setStatus(message, type) {
+    txStatus.textContent = message;
+    txStatus.className = `tx-status ${type}`;
+  }
+
+  txForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    txStatus.className = "tx-status";
+
+    if (!txForm.checkValidity()) {
+      txForm.reportValidity();
+      return;
+    }
+
+    const amount = Number(txAmount.value);
+    if (!Number.isFinite(amount) || amount <= 0) {
+      setStatus("Please enter a valid positive amount.", "error");
+      return;
+    }
+
+    const originalText = payBtn.textContent;
+    payBtn.disabled = true;
+    payBtn.textContent = "Processing...";
+
+    const category = section.querySelector("#fundCategory").value;
+
+    try {
+      if (selectedMethod === "mpesa") {
+        const senderPhone = mpesaPhone.value.trim();
+        setStatus(`Processing M-Pesa transaction of KES ${amount} to ${MPESA_RECIPIENT}...`, "pending");
+
+        const res = await fetch(MPESA_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            phone: senderPhone,
+            recipientPhone: MPESA_RECIPIENT,
+            amount,
+            category
+          })
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          setStatus(`M-Pesa request for KES ${amount} to ${MPESA_RECIPIENT} initiated. Complete the prompt on your phone.`, "success");
+          txForm.reset();
+        } else {
+          setStatus(data.message || `Could not initiate M-Pesa payment to ${MPESA_RECIPIENT}.`, "error");
+        }
+      } else {
+        const rawCard = cardNumber.value.replace(/\s+/g, "");
+        const expiry = cardExpiry.value.trim();
+        const cvv = cardCvv.value.trim();
+
+        if (rawCard.length < 13 || !/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry) || cvv.length < 3) {
+          setStatus("Enter a valid card number, expiry (MM/YY), and CVV.", "error");
+          return;
+        }
+
+        setStatus("Processing card transaction...", "pending");
+
+        const res = await fetch(CARD_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            cardNumber: rawCard,
+            expiry,
+            cvv,
+            amount,
+            category,
+            currency: "KES"
+          })
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          setStatus(data.message || `Card payment of KES ${amount} completed.`, "success");
+          txForm.reset();
+        } else {
+          setStatus(data.message || "Unable to process card transaction.", "error");
+        }
+      }
+    } catch (err) {
+      setStatus(`Payment gateway endpoint not connected yet. Direct M-Pesa transfers can be sent to ${MPESA_RECIPIENT}.`, "error");
+    } finally {
+      payBtn.disabled = false;
+      payBtn.textContent = originalText;
+    }
+  });
+})();
+</script>
+</body>
+</html>
