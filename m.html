@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Videos | Noretsoret – University of Nairobi</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #0f294a;
+      --primary-dark: #091a30;
+      --accent: #d92d20;
+      --accent-hover: #b42318;
+      --gold: #eab308;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-light: #e2e8f0;
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+      --shadow-hover: 0 18px 36px rgba(15, 23, 42, 0.12);
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* NAVIGATION HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: rgba(9, 26, 48, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-wrap img {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 18px;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: #fde047;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 999px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* SPLIT HERO BANNER WITH VIDEO */
+    .page-hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 64px 24px 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent));
+    }
+
+    .hero-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .hero-copy {
+      text-align: left;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(234, 179, 8, 0.16);
+      color: #fde047;
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(28px, 3.6vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .hero-copy p {
+      color: #cbd5e1;
+      font-size: 16px;
+      margin-bottom: 26px;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 999px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .hero-cta:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    /* HERO FEATURED VIDEO BOX */
+    .hero-video-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000000;
+    }
+
+    .hero-video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-video-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 6px 4px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    .hero-video-caption strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .hero-video-caption span {
+      color: #fde047;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* MAIN CONTENT */
+    main {
+      flex: 1;
+      padding: 56px 24px 80px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* FILTER BAR */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-label {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: #ffffff;
+      color: var(--text-muted);
+      border: 1px solid var(--border-light);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* VIDEO GRID */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: 32px;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    /* VIDEO CARD */
+    .video-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: #cbd5e1;
+    }
+
+    .video-card.hidden {
+      display: none;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0f172a;
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .video-content {
+      padding: 22px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .video-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .tag.conference {
+      background: #fef2f2;
+      color: var(--accent);
+    }
+
+    .video-date {
+      font-size: 12px;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    .video-content h3 {
+      color: var(--primary);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .video-content p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--primary-dark);
+      color: #cbd5e1;
+      padding: 52px 24px 28px;
+      font-size: 14px;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto 36px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+      gap: 32px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .footer-col p {
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 8px;
+    }
+
+    .footer-links a {
+      color: #94a3b8;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    /* RESPONSIVE ADJUSTMENTS */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .hero-copy {
+        text-align: center;
+      }
+
+      .hero-copy p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-container {
+        padding: 12px 16px;
+      }
+
+      .logo-wrap img {
+        height: 38px;
+      }
+
+      .brand-title {
+        font-size: 16px;
+      }
+
+      .page-hero {
+        padding: 44px 16px 52px;
+      }
+
+      main {
+        padding: 40px 16px 60px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo-wrap">
+        <img src="images/hey.png" alt="Noretsoret Logo">
+        <div class="logo-text">
+          <span class="brand-title">NORETSORET</span>
+          <span class="brand-sub">University of Nairobi</span>
+        </div>
+      </a>
+
+      <nav>
+        <a href="index.html" class="nav-btn">
+          <span>&larr;</span> Back to Home
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="hero-badge"><span class="dot"></span> Featured Session</span>
+        <h1>Easter Conference 2026: Exposition</h1>
+        <p>Watch our latest featured conference session, or explore the full archive of open talks and fellowship messages from the University of Nairobi.</p>
+        <div class="hero-actions">
+          <a href="#video-library" class="hero-cta">Browse All Videos &darr;</a>
+        </div>
+      </div>
+
+      <div class="hero-video-card">
+        <div class="hero-video-frame">
+          <video autoplay muted loop playsinline controls preload="metadata">
+            <source src="videos/videonr.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div class="hero-video-caption">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="video-library">
+    <div class="container">
+
+      <div class="toolbar">
+        <h2 class="section-label">Video Library</h2>
+        <div class="filter-group" role="group" aria-label="Filter videos by category">
+          <button class="filter-btn active" data-filter="all" aria-pressed="true">All Videos</button>
+          <button class="filter-btn" data-filter="conference" aria-pressed="false">Conferences</button>
+          <button class="filter-btn" data-filter="talk" aria-pressed="false">Open Talks</button>
+        </div>
+      </div>
+
+      <div class="video-grid">
+
+        <!-- VIDEO 1 -->
+        <article class="video-card" data-category="conference">
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube.com/embed/XBpmrWkCnfU"
+              title="Easter Conference 2026 - Session 1"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen></iframe>
+          </div>
+          <div class="video-content">
+            <div class="video-meta">
+              <span class="video-date">2026</span>
+            </div>
+            <h3>Easter Conference 2026</h3>
+            <p>Theme: Exposition — Easter Conference Session 1.</p>
+          </div>
+        </article>
+
+        <!-- VIDEO 2 -->
+        <article class="video-card" data-category="talk">
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube.com/embed/ru5wzmAPka8"
+              title="Open Talk - Oscar Sang"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen></iframe>
+          </div>
+          <div class="video-content">
+            <div class="video-meta">
+              <span class="video-date">21 July 2021</span>
+            </div>
+            <h3>Open Talk with Oscar Sang</h3>
+            <p>Recorded fellowship discussion and interactive session held on 21st July 2021.</p>
+          </div>
+        </article>
+
+        <!-- VIDEO 3: Replace video ID when Session 2 link is ready -->
+        <article class="video-card" data-category="conference">
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube.com/embed/XBpmrWkCnfU"
+              title="Easter Conference 2026 - Session Replay"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen></iframe>
+          </div>
+          <div class="video-content">
+            <div class="video-meta">
+              <span class="video-date">2026</span>
+            </div>
+            <h3>Easter Conference 2026 (Session 2)</h3>
+            <p>Theme: Exposition — Continuation of the Easter Conference message series.</p>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="empty-state" id="empty-state">No videos found in this category.</p>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>NORETSORET</h4>
+        <p>University of Nairobi student fellowship and outreach community dedicated to faith, leadership, and service.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="test.html">Home</a></li>
+          <li><a href="videos.html">Video Archive</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <p>Tel: 0768 046 206 / 0717 495 802</p>
+        <p>Email: uonnoresoret@gmail.com</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Noretsoret – University of Nairobi. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const videoCards = document.querySelectorAll(".video-card");
+    const emptyState = document.getElementById("empty-state");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-pressed", "false");
+        });
+
+        btn.classList.add("active");
+        btn.setAttribute("aria-pressed", "true");
+
+        const filter = btn.getAttribute("data-filter");
+        let visibleCount = 0;
+
+        videoCards.forEach((card) => {
+          const category = card.getAttribute("data-category");
+          const matches = filter === "all" || category === filter;
+          card.classList.toggle("hidden", !matches);
+          if (matches) visibleCount++;
+        });
+
+        emptyState.classList.toggle("visible", visibleCount === 0);
+      });
+    });
+  </script>
+
+</body>
+</html>
