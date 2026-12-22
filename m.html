@@ -1,736 +1,874 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Videos | Noretsoret – University of Nairobi</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --primary: #0f294a;
-      --primary-dark: #091a30;
-      --accent: #d92d20;
-      --accent-hover: #b42318;
-      --gold: #eab308;
-      --bg-page: #f8fafc;
-      --bg-card: #ffffff;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --border-light: #e2e8f0;
-      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
-      --shadow-hover: 0 18px 36px rgba(15, 23, 42, 0.12);
-    }
-
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      font-family: 'Inter', sans-serif;
-      line-height: 1.6;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    h1, h2, h3, .brand-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-
-    /* NAVIGATION HEADER */
-    header {
-      position: sticky;
-      top: 0;
-      width: 100%;
-      background: rgba(9, 26, 48, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      z-index: 1000;
-    }
-
-    .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 14px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .logo-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-    }
-
-    .logo-wrap img {
-      height: 46px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    .logo-text {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-title {
-      font-weight: 800;
-      font-size: 18px;
-      color: #ffffff;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      font-weight: 600;
-      color: #fde047;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .nav-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--accent);
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 10px 20px;
-      border-radius: 999px;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .nav-btn:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
-    /* SPLIT HERO BANNER WITH VIDEO */
-    .page-hero {
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, #1d4ed8 100%);
-      color: #ffffff;
-      padding: 64px 24px 72px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .page-hero::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent));
-    }
-
-    .hero-grid {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      align-items: center;
-      gap: 44px;
-    }
-
-    .hero-copy {
-      text-align: left;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(234, 179, 8, 0.16);
-      color: #fde047;
-      border: 1px solid rgba(234, 179, 8, 0.35);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-    }
-
-    .hero-badge .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
-    }
-
-    .hero-copy h1 {
-      font-size: clamp(28px, 3.6vw, 42px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-bottom: 14px;
-    }
-
-    .hero-copy p {
-      color: #cbd5e1;
-      font-size: 16px;
-      margin-bottom: 26px;
-      max-width: 520px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .hero-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--accent);
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 12px 24px;
-      border-radius: 999px;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .hero-cta:hover {
-      background: var(--accent-hover);
-      transform: translateY(-2px);
-    }
-
-    /* HERO FEATURED VIDEO BOX */
-    .hero-video-card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 20px;
-      padding: 12px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
-      backdrop-filter: blur(8px);
-    }
-
-    .hero-video-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #000000;
-    }
-
-    .hero-video-frame video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .hero-video-caption {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 6px 4px;
-      font-size: 13px;
-      color: #e2e8f0;
-    }
-
-    .hero-video-caption strong {
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    .hero-video-caption span {
-      color: #fde047;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    /* MAIN CONTENT */
-    main {
-      flex: 1;
-      padding: 56px 24px 80px;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    /* FILTER BAR */
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 36px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .section-label {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filter-btn {
-      background: #ffffff;
-      color: var(--text-muted);
-      border: 1px solid var(--border-light);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-family: 'Inter', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .filter-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .filter-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-
-    /* VIDEO GRID */
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-      gap: 32px;
-    }
-
-    .empty-state {
-      display: none;
-      text-align: center;
-      padding: 40px 16px;
-      color: var(--text-muted);
-      font-size: 15px;
-    }
-
-    .empty-state.visible {
-      display: block;
-    }
-
-    /* VIDEO CARD */
-    .video-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: 16px;
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
-    }
-
-    .video-card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow-hover);
-      border-color: #cbd5e1;
-    }
-
-    .video-card.hidden {
-      display: none;
-    }
-
-    .video-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #0f172a;
-    }
-
-    .video-frame iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    .video-content {
-      padding: 22px 24px 26px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .video-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: #eff6ff;
-      color: #1d4ed8;
-    }
-
-    .tag.conference {
-      background: #fef2f2;
-      color: var(--accent);
-    }
-
-    .video-date {
-      font-size: 12px;
-      font-weight: 500;
-      color: #64748b;
-    }
-
-    .video-content h3 {
-      color: var(--primary);
-      font-size: 18px;
-      font-weight: 700;
-      line-height: 1.35;
-      margin-bottom: 8px;
-    }
-
-    .video-content p {
-      font-size: 14px;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    /* FOOTER */
-    footer {
-      background: var(--primary-dark);
-      color: #cbd5e1;
-      padding: 52px 24px 28px;
-      font-size: 14px;
-    }
-
-    .footer-grid {
-      max-width: 1200px;
-      margin: 0 auto 36px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-      gap: 32px;
-    }
-
-    .footer-col h4 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    .footer-col p {
-      color: #94a3b8;
-      margin-bottom: 8px;
-    }
-
-    .footer-links {
-      list-style: none;
-    }
-
-    .footer-links li {
-      margin-bottom: 8px;
-    }
-
-    .footer-links a {
-      color: #94a3b8;
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    .footer-links a:hover {
-      color: #ffffff;
-    }
-
-    .footer-bottom {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding-top: 24px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      color: #94a3b8;
-      font-size: 13px;
-    }
-
-    /* RESPONSIVE ADJUSTMENTS */
-    @media (max-width: 900px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
-
-      .hero-copy {
-        text-align: center;
-      }
-
-      .hero-copy p {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .hero-actions {
-        justify-content: center;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .nav-container {
-        padding: 12px 16px;
-      }
-
-      .logo-wrap img {
-        height: 38px;
-      }
-
-      .brand-title {
-        font-size: 16px;
-      }
-
-      .page-hero {
-        padding: 44px 16px 52px;
-      }
-
-      main {
-        padding: 40px 16px 60px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noretsoret — Salvation for All</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f4f6f9;
+  color: #222;
+  padding-top: 88px;
+}
+
+section {
+  padding: 100px 20px;
+  scroll-margin-top: 90px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 16px;
+  color: #f61c1c;
+  font-size: 32px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: #555;
+  max-width: 580px;
+  margin: 0 auto 36px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ================= NAVBAR ================= */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgb(229, 84, 84);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 40px;
+  z-index: 1000;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.brand-link img {
+  height: auto;
+  max-height: 54px;
+  display: block;
+}
+
+.brand-font {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.top-navbar {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.top-navbar a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  transition: color 0.2s ease;
+}
+
+.top-navbar a:hover {
+  color: #ffd700;
+}
+
+/* Desktop dropdowns */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #333131;
+  min-width: 180px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  border-radius: 8px;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.dropdown-content a {
+  color: #fff;
+  padding: 12px 20px;
+  text-decoration: none;
+  display: block;
+  font-size: 14px;
+}
+
+.dropdown-content a:hover {
+  background-color: #042152;
+  color: #fff;
+}
+
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+  display: flex;
+}
+
+.menu-icon {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  color: #fff;
+  background: none;
+  border: none;
+}
+
+.menu-icon span.menu-label {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.menu-icon span.bar {
+  display: block;
+  width: 28px;
+  height: 3px;
+  background: #fff;
+  border-radius: 2px;
+}
+
+@media (max-width: 900px) {
+  .top-navbar {
+    display: none;
+  }
+
+  .menu-icon {
+    display: flex;
+  }
+}
+
+/* ================= SIDE MENU ================= */
+nav#sideMenu {
+  position: fixed;
+  top: 0;
+  right: -270px;
+  width: 250px;
+  height: 100%;
+  background: #4a4848;
+  display: flex;
+  flex-direction: column;
+  padding-top: 20px;
+  transition: right 0.3s ease;
+  box-shadow: -5px 0 20px rgba(0, 0, 0, 0.35);
+  z-index: 1100;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+nav#sideMenu.active {
+  right: 0;
+}
+
+.menu-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.menu-header {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.close-menu-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+nav#sideMenu a {
+  color: #fff;
+  text-decoration: none;
+  padding: 14px 24px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+nav#sideMenu a:hover {
+  background: #042152;
+}
+
+nav#sideMenu .sub-links {
+  display: none;
+  flex-direction: column;
+  background: #3b3939;
+}
+
+nav#sideMenu .sub-links.open {
+  display: flex;
+}
+
+nav#sideMenu .sub-links a {
+  padding: 11px 36px;
+  font-size: 14px;
+}
+
+/* ================= HERO ================= */
+.hero {
+  min-height: calc(100vh - 88px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.58);
+  z-index: -1;
+}
+
+.hero h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+  color: #fff;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
+}
+
+.hero p {
+  color: #fff;
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 680px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.hero-cta-wrapper {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.hero .learn-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 30px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.28s ease;
+}
+
+.hero .primary-cta {
+  background: linear-gradient(135deg, #e53935, #c62828);
+  color: #fff;
+  border: 2px solid transparent;
+  box-shadow: 0 8px 24px rgba(229, 57, 53, 0.35);
+}
+
+.hero .primary-cta:hover {
+  background: linear-gradient(135deg, #f44336, #b71c1c);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(229, 57, 53, 0.45);
+}
+
+.hero .primary-cta .arrow {
+  transition: transform 0.25s ease;
+}
+
+.hero .primary-cta:hover .arrow {
+  transform: translateX(5px);
+}
+
+.hero .secondary-cta {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.hero .secondary-cta:hover {
+  background: #fff;
+  color: #1e3c72;
+  border-color: #fff;
+  transform: translateY(-3px);
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 14px 20px;
+  }
+
+  .brand-font {
+    font-size: 17px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  section {
+    padding: 70px 20px;
+  }
+}
+
+/* ================= INTRODUCTION ================= */
+.intro-text {
+  text-align: center;
+  max-width: 780px;
+  margin: auto;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #333;
+}
+
+/* ================= REGISTRATION FORM ================= */
+form {
+  max-width: 620px;
+  margin: auto;
+  background: #fff;
+  padding: 32px;
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #c7b1b1;
+  font-size: 15px;
+  background: #fff;
+  color: #222;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #1e3c72;
+  box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.15);
+}
+
+@media (max-width: 600px) {
+  form {
+    padding: 22px 18px;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+}
+
+.submit-btn {
+  background: #1e3c72;
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: background 0.2s ease;
+}
+
+.submit-btn:hover {
+  background: #152b54;
+}
+
+/* ================= FOOTER ================= */
+footer {
+  background: #060c16;
+  color: #fff;
+  padding: 50px 20px 24px;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  margin: auto;
+  gap: 32px;
+}
+
+.footer-box {
+  flex: 1;
+  min-width: 260px;
+}
+
+.footer-box h3 {
+  margin-bottom: 10px;
+  margin-top: 18px;
+  color: #ffd700;
+  font-size: 18px;
+}
+
+.footer-box h3:first-child {
+  margin-top: 0;
+}
+
+.footer-box p {
+  color: #ccc;
+  line-height: 1.65;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.footer-box a {
+  color: #ffd700;
+  text-decoration: none;
+}
+
+.footer-box a:hover {
+  text-decoration: underline;
+}
+
+.footer-box iframe {
+  width: 100%;
+  height: 200px;
+  border: 0;
+  border-radius: 10px;
+  margin-top: 14px;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+  color: #aaa;
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="nav-container">
-      <a href="index.html" class="logo-wrap">
-        <img src="images/hey.png" alt="Noretsoret Logo">
-        <div class="logo-text">
-          <span class="brand-title">NORETSORET</span>
-          <span class="brand-sub">University of Nairobi</span>
-        </div>
-      </a>
+<header>
+  <a href="index.html" class="brand-link">
+    <img src="images/hey.png" alt="Noretsoret Logo">
+    <span class="brand-font">NORETSORET UoN</span>
+  </a>
 
-      <nav>
-        <a href="index.html" class="nav-btn">
-          <span>&larr;</span> Back to Home
-        </a>
-      </nav>
-    </div>
-  </header>
+  <div class="top-navbar">
+    <a href="index.html">Home</a>
 
-  <section class="page-hero">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <span class="hero-badge"><span class="dot"></span> Featured Session</span>
-        <h1>Easter Conference 2026: Exposition</h1>
-        <p>Watch our latest featured conference session, or explore the full archive of open talks and fellowship messages from the University of Nairobi.</p>
-        <div class="hero-actions">
-          <a href="#video-library" class="hero-cta">Browse All Videos &darr;</a>
-        </div>
-      </div>
-
-      <div class="hero-video-card">
-        <div class="hero-video-frame">
-          <video autoplay muted loop playsinline controls preload="metadata">
-            <source src="videos/videonr.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-        </div>
-        <div class="hero-video-caption">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <main id="video-library">
-    <div class="container">
-
-      <div class="toolbar">
-        <h2 class="section-label">Video Library</h2>
-        <div class="filter-group" role="group" aria-label="Filter videos by category">
-          <button class="filter-btn active" data-filter="all" aria-pressed="true">All Videos</button>
-          <button class="filter-btn" data-filter="conference" aria-pressed="false">Conferences</button>
-          <button class="filter-btn" data-filter="talk" aria-pressed="false">Open Talks</button>
-        </div>
-      </div>
-
-      <div class="video-grid">
-
-        <!-- VIDEO 1 -->
-        <article class="video-card" data-category="conference">
-          <div class="video-frame">
-            <iframe
-              src="https://www.youtube.com/embed/XBpmrWkCnfU"
-              title="Easter Conference 2026 - Session 1"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen></iframe>
-          </div>
-          <div class="video-content">
-            <div class="video-meta">
-              <span class="video-date">2026</span>
-            </div>
-            <h3>Easter Conference 2026</h3>
-            <p>Theme: Exposition — Easter Conference Session 1.</p>
-          </div>
-        </article>
-
-        <!-- VIDEO 2 -->
-        <article class="video-card" data-category="talk">
-          <div class="video-frame">
-            <iframe
-              src="https://www.youtube.com/embed/ru5wzmAPka8"
-              title="Open Talk - Oscar Sang"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen></iframe>
-          </div>
-          <div class="video-content">
-            <div class="video-meta">
-              <span class="video-date">21 July 2021</span>
-            </div>
-            <h3>Open Talk with Oscar Sang</h3>
-            <p>Recorded fellowship discussion and interactive session held on 21st July 2021.</p>
-          </div>
-        </article>
-
-        <!-- VIDEO 3: Replace video ID when Session 2 link is ready -->
-        <article class="video-card" data-category="conference">
-          <div class="video-frame">
-            <iframe
-              src="https://www.youtube.com/embed/XBpmrWkCnfU"
-              title="Easter Conference 2026 - Session Replay"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen></iframe>
-          </div>
-          <div class="video-content">
-            <div class="video-meta">
-              <span class="video-date">2026</span>
-            </div>
-            <h3>Easter Conference 2026 (Session 2)</h3>
-            <p>Theme: Exposition — Continuation of the Easter Conference message series.</p>
-          </div>
-        </article>
-
-      </div>
-
-      <p class="empty-state" id="empty-state">No videos found in this category.</p>
-
-    </div>
-  </main>
-
-  <footer>
-    <div class="footer-grid">
-      <div class="footer-col">
-        <h4>NORETSORET</h4>
-        <p>University of Nairobi student fellowship and outreach community dedicated to faith, leadership, and service.</p>
-      </div>
-
-      <div class="footer-col">
-        <h4>Quick Links</h4>
-        <ul class="footer-links">
-          <li><a href="test.html">Home</a></li>
-          <li><a href="videos.html">Video Archive</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Contact Us</h4>
-        <p>Tel: 0768 046 206 / 0717 495 802</p>
-        <p>Email: uonnoresoret@gmail.com</p>
+    <div class="dropdown">
+      <a href="#introduction">About Us ▾</a>
+      <div class="dropdown-content">
+        <a href="#introduction">Introduction</a>
+        <a href="history.html">Our History</a>
+        <a href="membership.html">Membership</a>
+        <a href="fellowship.html">Fellowships</a>
       </div>
     </div>
 
-    <div class="footer-bottom">
-      <span>&copy; <span id="year"></span> Noretsoret – University of Nairobi. All rights reserved.</span>
+    <div class="dropdown">
+      <a href="nasec.html">Leadership ▾</a>
+      <div class="dropdown-content">
+        <a href="nasec.html">Executive</a>
+        <a href="#footer-about">Mission &amp; Vision</a>
+      </div>
     </div>
-  </footer>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+    <div class="dropdown">
+      <a href="videos.html">Media ▾</a>
+      <div class="dropdown-content">
+        <a href="videos.html">Videos</a>
+        <a href="podcast.html">Podcast</a>
+        <a href="open.html">Gallery</a>
+      </div>
+    </div>
 
-    const filterButtons = document.querySelectorAll(".filter-btn");
-    const videoCards = document.querySelectorAll(".video-card");
-    const emptyState = document.getElementById("empty-state");
+    <div class="dropdown">
+      <a href="events.html">Resources ▾</a>
+      <div class="dropdown-content">
+        <a href="search.html">Lyrics</a>
+      </div>
+    </div>
 
-    filterButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        filterButtons.forEach((b) => {
-          b.classList.remove("active");
-          b.setAttribute("aria-pressed", "false");
-        });
+    <a href="#register">Register</a>
+  </div>
 
-        btn.classList.add("active");
-        btn.setAttribute("aria-pressed", "true");
+  <button type="button" class="menu-icon" onclick="toggleMenu(event)" aria-label="Toggle menu" aria-expanded="false" aria-controls="sideMenu">
+    <span class="menu-label">MENU</span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+</header>
 
-        const filter = btn.getAttribute("data-filter");
-        let visibleCount = 0;
+<nav id="sideMenu" aria-label="Mobile Navigation">
+  <div class="menu-header-row">
+    <div class="menu-header">MENU</div>
+    <button type="button" class="close-menu-btn" onclick="setMenuOpen(false)" aria-label="Close menu">&times;</button>
+  </div>
 
-        videoCards.forEach((card) => {
-          const category = card.getAttribute("data-category");
-          const matches = filter === "all" || category === filter;
-          card.classList.toggle("hidden", !matches);
-          if (matches) visibleCount++;
-        });
+  <a href="index.html">Home</a>
 
-        emptyState.classList.toggle("visible", visibleCount === 0);
-      });
+  <a href="#" class="menu-toggle" aria-expanded="false">About Us ▾</a>
+  <div class="sub-links">
+    <a href="#introduction">Introduction</a>
+    <a href="history.html">Our History</a>
+    <a href="membership.html">Membership</a>
+    <a href="fellowship.html">Fellowships</a>
+  </div>
+
+  <a href="#" class="menu-toggle" aria-expanded="false">Leadership ▾</a>
+  <div class="sub-links">
+    <a href="nasec.html">Executive</a>
+    <a href="#footer-about">Mission &amp; Vision</a>
+  </div>
+
+  <a href="#" class="menu-toggle" aria-expanded="false">Media ▾</a>
+  <div class="sub-links">
+    <a href="videos.html">Videos</a>
+    <a href="podcast.html">Podcast</a>
+    <a href="open.html">Gallery</a>
+  </div>
+
+  <a href="#" class="menu-toggle" aria-expanded="false">Resources ▾</a>
+  <div class="sub-links">
+    <a href="search.html">Lyrics</a>
+  </div>
+
+  <a href="#register">Register</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img src="images/30.jpeg" alt="Noretsoret campus fellowship gathering" class="hero-bg">
+
+  <h1 data-aos="fade-up">Welcome to NORETSORET</h1>
+  <p data-aos="fade-up" data-aos-delay="200">
+    "Salvation for All — (Matthew 28:19) Carrying the Gospel across the country. Step out in faith, serve side by side with student believers, and bring hope, prayer, and the message of Christ to homes, schools, and communities across the country."
+  </p>
+
+  <div class="hero-cta-wrapper">
+    <!-- Note: Replace test.html with your actual destination filename -->
+    <a href="test.html" class="learn-btn primary-cta" data-aos="fade-up" data-aos-delay="400">
+      <span>Explore Our Ministry</span>
+      <span class="arrow" aria-hidden="true">&rarr;</span>
+    </a>
+    <a href="#register" class="learn-btn secondary-cta" data-aos="fade-up" data-aos-delay="500">
+      Join Fellowship
+    </a>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section id="introduction">
+  <div class="container">
+    <h2 data-aos="fade-up">INTRODUCTION</h2>
+    <p class="intro-text" data-aos="fade-up" data-aos-delay="200">
+      Noretsoret is a body of Christian students bound together by faith in God the Father,
+      the Son, and the Holy Spirit. Exclusively non-denominational, non-political,
+      non-profit, and non-partisan, we adopt, enact, and submit ourselves to the
+      constitution and seek to live by the Holy Word of God.
+    </p>
+  </div>
+</section>
+
+<!-- REGISTRATION FORM -->
+<section id="register">
+  <div class="container">
+    <h2 data-aos="fade-up">Member Registration</h2>
+    <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+      Join the Noretsoret family at the University of Nairobi. Fill in your details below to register as a member.
+    </p>
+
+    <form id="registrationForm" data-aos="fade-up" data-aos-delay="200">
+      <div class="form-group">
+        <label for="fullName">Full Name *</label>
+        <input type="text" id="fullName" name="fullName" placeholder="e.g. Jane Chepkoech" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number (WhatsApp) *</label>
+        <input type="tel" id="phone" name="phone" placeholder="e.g. 0712345678" pattern="[0-9+\s-]{9,15}" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="campus">Campus *</label>
+          <select id="campus" name="campus" required>
+            <option value="" disabled selected>Select your campus</option>
+            <option value="Main Campus (CBD)">Main Campus (CBD)</option>
+            <option value="Chiromo Campus">Chiromo Campus</option>
+            <option value="Kikuyu Campus">Kikuyu Campus</option>
+            <option value="Upper Kabete Campus">Upper Kabete Campus</option>
+            <option value="Lower Kabete Campus">Lower Kabete Campus</option>
+            <option value="Parklands Campus">Parklands Campus</option>
+            <option value="Kenya Science Campus">Kenya Science Campus</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="yearOfStudy">Year of Study *</label>
+          <select id="yearOfStudy" name="yearOfStudy" required>
+            <option value="" disabled selected>Select year</option>
+            <option value="Year 1">Year 1</option>
+            <option value="Year 2">Year 2</option>
+            <option value="Year 3">Year 3</option>
+            <option value="Year 4">Year 4</option>
+            <option value="Year 5+">Year 5+</option>
+            <option value="Postgraduate">Postgraduate</option>
+            <option value="Associate">Associate</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="ministry">Ministry / Area of Interest</label>
+        <select id="ministry" name="ministry">
+          <option value="General Membership" selected>General Membership</option>
+          <option value="Praise & Worship / Choir">Praise &amp; Worship / Choir</option>
+          <option value="Missions & Evangelism">Missions &amp; Evangelism</option>
+          <option value="Bible Study & Discipleship">Bible Study &amp; Discipleship</option>
+          <option value="Media & Technical">Media &amp; Technical</option>
+          <option value="Hospitality & Welfare">Hospitality &amp; Welfare</option>
+        </select>
+      </div>
+
+      <button class="submit-btn" type="submit">Complete Registration</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-container">
+
+    <div class="footer-box" id="footer-about">
+      <h3>About Us</h3>
+      <p>
+        Noretsoret is a body of Christian students bound together by faith in God the Father,
+        the Son, and the Holy Spirit. Exclusively non-denominational, non-political,
+        non-profit, and non-partisan, we adopt, enact, and submit ourselves to the
+        constitution and seek to live by the Holy Word of God.
+      </p>
+      <h3>Mission</h3>
+      <p>To disciple members and reach the whole world with the word of God.</p>
+      <h3>Vision</h3>
+      <p>To be ambassadors and witnesses of Christ sharing the light of salvation in and out of campus.</p>
+    </div>
+
+    <div class="footer-box">
+      <h3>Our Campuses</h3>
+      <p>Main Campus (CBD)</p>
+      <p>Chiromo Campus</p>
+      <p>Kikuyu Campus</p>
+      <p>Upper Kabete Campus</p>
+      <p>Lower Kabete Campus</p>
+      <p>Parklands Campus</p>
+      <p>Kenya Science Campus</p>
+
+      <iframe
+        src="https://www.google.com/maps?q=University%20of%20Nairobi&output=embed"
+        title="University of Nairobi Map"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+    <div class="footer-box">
+      <h3>Contact</h3>
+      <p>Telephone: <a href="tel:+254768046206">0768 046 206</a>, <a href="tel:+254717495802">0717 495 802</a></p>
+    </div>
+
+  </div>
+
+  <p class="footer-bottom">
+    &copy; <span id="year"></span> Noretsoret | Designed by Onesmus Kipngetich
+  </p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+AOS.init({ once: false });
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const sideMenu = document.getElementById("sideMenu");
+const menuIcon = document.querySelector(".menu-icon");
+
+function setMenuOpen(isOpen) {
+  sideMenu.classList.toggle("active", isOpen);
+  menuIcon.setAttribute("aria-expanded", String(isOpen));
+}
+
+function toggleMenu(event) {
+  event.stopPropagation();
+  const isOpen = !sideMenu.classList.contains("active");
+  setMenuOpen(isOpen);
+}
+
+sideMenu.addEventListener("click", function (event) {
+  event.stopPropagation();
+});
+
+document.addEventListener("click", function (event) {
+  if (!sideMenu.contains(event.target) && !menuIcon.contains(event.target)) {
+    setMenuOpen(false);
+  }
+});
+
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape") {
+    setMenuOpen(false);
+  }
+});
+
+document.querySelectorAll(".menu-toggle").forEach(function (item) {
+  item.addEventListener("click", function (e) {
+    e.preventDefault();
+    const subLinks = this.nextElementSibling;
+    const isOpen = subLinks.classList.contains("open");
+
+    document.querySelectorAll("nav .sub-links").forEach(function (sl) {
+      sl.classList.remove("open");
+      if (sl.previousElementSibling && sl.previousElementSibling.classList.contains("menu-toggle")) {
+        sl.previousElementSibling.setAttribute("aria-expanded", "false");
+      }
     });
-  </script>
+
+    if (!isOpen) {
+      subLinks.classList.add("open");
+      this.setAttribute("aria-expanded", "true");
+    }
+  });
+});
+
+sideMenu.querySelectorAll("a:not(.menu-toggle)").forEach(function (link) {
+  link.addEventListener("click", function () {
+    setMenuOpen(false);
+  });
+});
+
+function escapeHTML(str) {
+  return str.replace(/[&<>"']/g, function (match) {
+    const map = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    };
+    return map[match];
+  });
+}
+
+const registrationForm = document.getElementById("registrationForm");
+
+registrationForm.addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const name = document.getElementById("fullName").value.trim();
+  const campus = document.getElementById("campus").value;
+  const yearOfStudy = document.getElementById("yearOfStudy").value;
+  const ministry = document.getElementById("ministry").value;
+
+  Swal.fire({
+    icon: "success",
+    title: "Registration Received!",
+    html: `Welcome to <strong>Noretsoret</strong>, <strong>${escapeHTML(name)}</strong>!<br>Your registration for <b>${escapeHTML(campus)}</b> (${escapeHTML(yearOfStudy)} &bull; ${escapeHTML(ministry)}) has been recorded.`,
+    confirmButtonText: "Great!",
+    confirmButtonColor: "#1e3c72"
+  });
+
+  this.reset();
+});
+</script>
 
 </body>
 </html>

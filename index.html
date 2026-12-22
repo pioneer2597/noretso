@@ -298,25 +298,61 @@ nav#sideMenu .sub-links a {
 }
 
 .hero-cta-wrapper {
-  margin-top: 28px;
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
 }
 
 .hero .learn-btn {
-  display: inline-block;
-  padding: 14px 32px;
-  border: none;
-  border-radius: 30px;
-  background: rgb(224, 50, 50);
-  color: #faf8f8;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 30px;
+  border-radius: 50px;
+  font-size: 15px;
   font-weight: 600;
+  letter-spacing: 0.4px;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition: all 0.28s ease;
 }
 
-.hero .learn-btn:hover {
-  background: rgb(196, 36, 36);
-  transform: translateY(-2px);
+.hero .primary-cta {
+  background: linear-gradient(135deg, #e53935, #c62828);
+  color: #fff;
+  border: 2px solid transparent;
+  box-shadow: 0 8px 24px rgba(229, 57, 53, 0.35);
+}
+
+.hero .primary-cta:hover {
+  background: linear-gradient(135deg, #f44336, #b71c1c);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(229, 57, 53, 0.45);
+}
+
+.hero .primary-cta .arrow {
+  transition: transform 0.25s ease;
+}
+
+.hero .primary-cta:hover .arrow {
+  transform: translateX(5px);
+}
+
+.hero .secondary-cta {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.hero .secondary-cta:hover {
+  background: #fff;
+  color: #1e3c72;
+  border-color: #fff;
+  transform: translateY(-3px);
 }
 
 @media (max-width: 768px) {
@@ -598,9 +634,13 @@ footer {
   </p>
 
   <div class="hero-cta-wrapper">
-    <!-- Note: Verify whether this filename should be embrace.html or emrace.html -->
-    <a href="test.html" class="learn-btn" data-aos="fade-up" data-aos-delay="400">
-      Go to the main page
+    <!-- Note: Replace test.html with your actual destination filename -->
+    <a href="test.html" class="learn-btn primary-cta" data-aos="fade-up" data-aos-delay="400">
+      <span>Explore Our Ministry</span>
+      <span class="arrow" aria-hidden="true">&rarr;</span>
+    </a>
+    <a href="#register" class="learn-btn secondary-cta" data-aos="fade-up" data-aos-delay="500">
+      Join Fellowship
     </a>
   </div>
 </section>
@@ -821,7 +861,7 @@ registrationForm.addEventListener("submit", function (e) {
   Swal.fire({
     icon: "success",
     title: "Registration Received!",
-    html: `Welcome to <strong>Noretsoret</strong>, <strong>${escapeHTML(name)}</strong>!<br>Your registration for <b>${escapeHTML(campus)}</b> (${escapeHTML(yearOfStudy)} &bull; ${escapeHTML(ministry)}) has been recorded.`,
+    html: `Welcome to <strong>Noretsoret</strong>, <strong>${escapeHTML(name)}</strong>!<br>Your registration for <b>${escapeHTML(campus)}</b> has been recorded.`,
     confirmButtonText: "Great!",
     confirmButtonColor: "#1e3c72"
   });
